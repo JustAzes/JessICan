@@ -1,13 +1,7 @@
 /* Gemeinsame Logik für die Element-Quizze (Pferd und Hund).
  *
- * Die Seite liefert:
- *   <script id="quizData" type="application/json">  { total, questions: [{q, a[5]}] }
- *   window.QUIZ_CONFIG = { imgBase, contactUrl, methodsUrl, elementsUrl, animal, animalPossessive }
- *   window.QUIZ_TEXTS  = { single: { Holz: "<p>…" , … }, mix: { "Holz+Feuer": "<p>…", … } }
- *
- * Erwartetes Markup: #quizContainer, #quizForm, #quizProgress, #answeredCount,
- * #submitCount, #evalBtn, #resultBox, #resultNote, #resultCard, #resultKicker,
- * #resultTitle, #resultText, #resultImg1, #resultImg2, #mixPlus
+ * Fragen und Bildpfad stehen in #quizData. Die Auswertung nutzt ausschließlich
+ * lokale HTML-Vorlagen wie #profil-Holz oder #profil-Holz+Feuer.
  */
 (function () {
   'use strict';
@@ -17,21 +11,15 @@
     if (!dataEl) { return; }
 
     var cfg = JSON.parse(dataEl.textContent);
-    var opts = window.QUIZ_CONFIG || {};
-    var texts = window.QUIZ_TEXTS || { single: {}, mix: {} };
 
     var TOTAL = cfg.total || (cfg.questions ? cfg.questions.length : 0);
     var container = document.getElementById('quizContainer');
-    var form = document.getElementById('quizForm');
-    if (!container || !form) { return; }
+    if (!container) { return; }
 
     var letters = ['A', 'B', 'C', 'D', 'E'];
     var letterToElement = { 'A': 'Holz', 'B': 'Feuer', 'C': 'Erde', 'D': 'Metall', 'E': 'Wasser' };
     var elementOrder = ['Holz', 'Feuer', 'Erde', 'Metall', 'Wasser'];
     var elementSlug = { 'Holz': 'holz', 'Feuer': 'feuer', 'Erde': 'erde', 'Metall': 'metall', 'Wasser': 'wasser' };
-
-    var animal = opts.animal || 'Tier';
-    var possessive = opts.animalPossessive || ('dein ' + animal);
 
     /* --- Fragen rendern --------------------------------------------------- */
 
@@ -97,7 +85,7 @@
       var answered = 0;
       questionNames().forEach(function (n, i) {
         var card = document.getElementById('frage-' + (i + 1));
-        if (form.querySelector('input[name="' + n + '"]:checked')) {
+        if (container.querySelector('input[name="' + n + '"]:checked')) {
           answered++;
           if (card) { card.classList.add('is-answered'); }
         } else if (card) {
@@ -114,7 +102,7 @@
       return answered;
     }
 
-    form.addEventListener('change', function (e) {
+    container.addEventListener('change', function (e) {
       if (e.target.classList && e.target.classList.contains('quiz-input')) { countAnswered(); }
     });
 
@@ -131,7 +119,7 @@
     var mixPlus = document.getElementById('mixPlus');
 
     function setImage(img, element) {
-      img.src = opts.imgBase + elementSlug[element] + '.jpg';
+      img.src = cfg.imgBase + elementSlug[element] + '.jpg';
       img.alt = 'Sinnbild für das Element ' + element;
       img.hidden = false;
     }
@@ -143,14 +131,10 @@
       resultCard.className = 'quiz-result-card';
     }
 
-    function link(url, label) {
-      return '<a href="' + url + '">' + label + '</a>';
-    }
-
     function evaluate() {
       var counts = { 'Holz': 0, 'Feuer': 0, 'Erde': 0, 'Metall': 0, 'Wasser': 0 };
       questionNames().forEach(function (n) {
-        var checked = form.querySelector('input[name="' + n + '"]:checked');
+        var checked = container.querySelector('input[name="' + n + '"]:checked');
         if (checked) {
           var el = letterToElement[checked.value];
           counts[el] = (counts[el] || 0) + 1;
@@ -176,48 +160,24 @@
       var max = Math.max.apply(null, elementOrder.map(function (k) { return counts[k]; }));
       var tops = elementOrder.filter(function (k) { return counts[k] === max && max > 0; });
 
-      var closing = '<p>Möchtest du wissen, welche meiner Methoden dazu besonders gut passen? '
-        + link(opts.methodsUrl, 'Hier findest du eine Übersicht') + ' – oder '
-        + link(opts.contactUrl, 'sprich mich direkt an') + '.</p>';
+      var primary = tops[0];
+      var single = tops.length === 1;
+      resultCard.className = 'quiz-result-card quiz-result--' + (single ? elementSlug[primary] : 'mix');
+      resultKicker.textContent = single
+        ? 'Dein Ergebnis · ' + counts[primary] + ' von ' + answered + ' Antworten'
+        : 'Dein Ergebnis · Mischtyp';
+      resultTitle.textContent = single ? 'Element ' + primary : tops.join(' + ');
 
-      if (tops.length === 1) {
-        var el = tops[0];
-        resultCard.className = 'quiz-result-card quiz-result--' + elementSlug[el];
-        resultKicker.textContent = 'Dein Ergebnis · ' + counts[el] + ' von ' + answered + ' Antworten';
-        resultTitle.textContent = 'Element ' + el;
-        setImage(img1, el);
-        resultText.innerHTML = (texts.single[el] || '<p>Kurze Beschreibung folgt.</p>') + closing;
-      } else {
-        var sorted = tops.slice().sort(function (a, b) {
-          return elementOrder.indexOf(a) - elementOrder.indexOf(b);
-        });
-
-        resultCard.className = 'quiz-result-card quiz-result--mix';
-        resultKicker.textContent = 'Dein Ergebnis · Mischtyp';
-        resultTitle.textContent = sorted.join(' + ');
-
-        setImage(img1, sorted[0]);
-        if (sorted.length >= 2) {
-          mixPlus.hidden = false;
-          setImage(img2, sorted[1]);
-        }
-
-        if (sorted.length === 2) {
-          var key = sorted[0] + '+' + sorted[1];
-          resultText.innerHTML = (texts.mix[key]
-            || '<p>' + possessive.charAt(0).toUpperCase() + possessive.slice(1)
-               + ' vereint zwei Elemente ausgewogen: ' + sorted[0] + ' und ' + sorted[1] + '.</p>')
-            + '<p>Gern bespreche ich mit dir, welche Bausteine für Alltag und Training zu '
-            + possessive + ' passen. ' + link(opts.contactUrl, 'Kontakt aufnehmen') + '.</p>';
-        } else {
-          resultText.innerHTML =
-            '<p><strong>Vielschichtig:</strong> ' + possessive.charAt(0).toUpperCase() + possessive.slice(1)
-            + ' zeigt Anteile von ' + sorted.join(', ')
-            + '. Das ist völlig normal – entscheidend ist, die Stärken gezielt einzusetzen und sensible Punkte zu respektieren.</p>'
-            + '<p><strong>Im Alltag:</strong> Beginne mit dem gemeinsamen Nenner – meist einer verlässlichen Routine – und ergänze je nach Tagesform Anteile aus den weiteren Elementen: spielerische Motivation, klare Aufgaben oder mehr Abstand und Sicherheit.</p>'
-            + '<p>Für einen individuellen Plan ' + link(opts.contactUrl, 'sprich mich gern an') + '.</p>';
-        }
+      setImage(img1, primary);
+      if (!single) {
+        mixPlus.hidden = false;
+        setImage(img2, tops[1]);
       }
+
+      // Die Reihenfolge in elementOrder entspricht den IDs der Mischtypen.
+      var profile = tops.length > 2 ? 'mix' : tops.join('+');
+      var template = document.getElementById('profil-' + profile);
+      resultText.replaceChildren(template.content.cloneNode(true));
 
       resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
