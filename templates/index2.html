@@ -35,8 +35,8 @@
   <div class="yy-hero__foot">
     <p class="yy-tagline">natürlich gesund!</p>
     <div class="yy-cta">
-      <a class="yy-btn yy-btn--primary" href="{{ get_url(path='behandlung/behandlungsmethoden/', trailing_slash=true) }}" title="Meine Leistungen">Meine Leistungen</a>
-      <a class="yy-btn" href="{{ get_url(path='contact/', trailing_slash=true) }}" title="Termin anfragen">Termin anfragen</a>
+      <a class="yy-btn yy-btn--primary" href="{{ get_url(path='behandlung/vorgehen/', trailing_slash=true) }}" title="Ablauf">Ablauf</a>
+      <a class="yy-btn" href="{{ get_url(path='contact/', trailing_slash=true) }}" title="Kontakt">Kontakt</a>
     </div>
   </div>
 
@@ -63,27 +63,22 @@
 {% block content %}
 <main class="yy-main" id="inhalt">
   <section class="yy-section">
-    <p class="yy-kicker">Mobile Tierheilpraxis · Radeberg · Pulsnitz · Dresden</p>
+    <p class="yy-kicker">Mobile Tierheilpraxis · Lichtenberg bei Pulsnitz</p>
     <h2>Zwei Kräfte, ein Gleichgewicht</h2>
     <p>
       Yin und Yang stehen in der Traditionellen Chinesischen Veterinärmedizin für
       das Zusammenspiel gegensätzlicher Kräfte. Gesundheit heißt dort nicht
-      Stillstand, sondern ein Gleichgewicht, das sich immer wieder neu
-      einstellt. Genau daran arbeite ich mit Ihrem Tier: ich schaue auf das
-      ganze Bild, nicht nur auf das Symptom.
+      Stillstand, sondern ein Gleichgewicht, das sich immer wieder neu einstellt.
     </p>
-    <p>
-      Ich komme mobil zu Ihnen nach Hause oder in den Stall und bringe
-      Akupunktur, Naturheilkunde, Körpertherapie und Ernährungsberatung mit.
-      Jedes Behandlungskonzept entsteht neu – abgestimmt auf das Tier, das vor
-      mir steht.
-    </p>
+    <p>Beim Vor-Ort-Termin lerne ich Ihr Tier in seiner gewohnten Umgebung kennen. Gemeinsam besprechen wir das individuelle Behandlungskonzept mit Schwerpunkt TCVM.</p>
+    {% include "partials/einsatzgebiet.html" %}
+    {% include "partials/aufnahme.html" %}
 
     <ul class="yy-links">
       <li>
-        <a href="{{ get_url(path='behandlung/behandlungsmethoden/', trailing_slash=true) }}">
-          <strong>Meine Leistungen</strong>
-          <span>Alle Behandlungsmethoden im Überblick</span>
+        <a href="{{ get_url(path='behandlung/vorgehen/', trailing_slash=true) }}">
+          <strong>Ablauf</strong>
+          <span>So läuft ein Haus- oder Stallbesuch ab</span>
         </a>
       </li>
       <li>
@@ -93,9 +88,9 @@
         </a>
       </li>
       <li>
-        <a href="{{ get_url(path='behandlung/vorgehen/', trailing_slash=true) }}">
-          <strong>Infos &amp; Preise</strong>
-          <span>Wie ein Termin abläuft</span>
+        <a href="{{ get_url(path='about/', trailing_slash=true) }}">
+          <strong>Über mich</strong>
+          <span>Jessica Gebler, Tierheilpraktikerin</span>
         </a>
       </li>
     </ul>

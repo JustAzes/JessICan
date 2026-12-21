@@ -1,37 +1,17 @@
-{#- Automatisch aus dem Inhalt erzeugt. Zola stellt hier `entries` bereit: jede
-    Seite, Sektion und Taxonomie. Ausgefiltert werden Paginierungs-Umleitungen,
-    die 404-Seite und leere Sammelseiten.
-
-    Im Kontext dieses Templates gibt es kein `config`, deshalb steht die
-    Basis-URL hier fest. -#}
-{%- set base = "https://tierheilpraxis-jessican.de" -%}
-{%- set skip = [
-      "/404/",
-      "/index2/",
-      "/pages/",
-      "/pages/blog/new/",
-      "/categories/",
-      "/tags/",
-      "/elemente/"
-    ] -%}
+{#- Nur indexierbare, kanonische Seiten der aktuellen Domain. -#}
+{%- set base = get_url(path="/") -%}
+{%- set skip = ["/404/", "/index2/", "/pages/", "/pages/blog/new/", "/impressum/", "/behandlung/behandlungsmethoden/"] -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for entry in entries %}
 {%- set path = entry.permalink | replace(from=base, to="") %}
-{%- if "/page/" not in path and path not in skip %}
+{%- if path not in skip and "/page/" not in path and "/categories/" not in path and "/tags/" not in path %}
   <url>
     <loc>{{ entry.permalink | escape_xml | safe }}</loc>
 {%- if entry.updated %}
     <lastmod>{{ entry.updated }}</lastmod>
 {%- endif %}
-    <priority>{% if path == "/" %}1.0{% elif path is starting_with(pat="/pages/blog/") %}0.6{% elif path is starting_with(pat="/categories/") or path is starting_with(pat="/tags/") %}0.4{% elif path is starting_with(pat="/elemente/") or path is starting_with(pat="/quiz") %}0.8{% else %}0.9{% endif %}</priority>
   </url>
 {%- endif %}
 {%- endfor %}
-{#- Die allgemeine Elementeübersicht liegt unter /elemente/ und ist keine
-    Zola-Sektion, deshalb steht sie hier ausdrücklich. -#}
-  <url>
-    <loc>{{ base | safe }}/elemente/</loc>
-    <priority>0.9</priority>
-  </url>
 </urlset>

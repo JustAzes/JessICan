@@ -2,3 +2,5 @@ public*
 todo*
 /.tools/
 __pycache__/
+
+/static/processed_images/

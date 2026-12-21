@@ -1,5 +1,6 @@
 +++
 title = "Die Lunge (Fei) in der Traditionell Chinesischen Medizin"
+description = "Was bedeutet Fei in der TCVM? Ein Einblick in die Rolle der Lunge, ihre Verbindung zu Dickdarm und Niere und die Lehre vom Qi."
 date = 2025-02-06
 
 draft = false

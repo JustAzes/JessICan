@@ -1,35 +1,18 @@
 {% extends "template.html" %}
-{% block title %}Kurs Pferde - {{ config.title }}{% endblock title %}
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
 {% block description %}
-    <meta name="description" content="Kurs Akupressur für Pferde von Tierheilpraktiker JessICan: Akupunktur, Akupressur,  Manuelle Therapie, Traditionell Chinesische Medizin & Ernährungsberatung">
+    <meta name="description" content="{{ page.description }}">
 {% endblock description %}
 {% block metatags %}
-<meta property="og:url" content="https://tierheilpraxis-jessican.de/kurse/akupressur_kurs_pferde/">
+<meta property="og:url" content="{{ page.permalink | safe }}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kurs Akupressur für Pferde - Tierheilpraxis JessICan">
-<meta property="og:description" content="Kurs Akupressur für Pferde von Tierheilpraktiker JessICan: Akupunktur, Akupressur, Manuelle Therapie, Traditionell Chinesische Medizin, Ernährungsberatung">
-<meta property="og:image" content="https://tierheilpraxis-jessican.de/favicons/android-chrome-192x192.png">
+<meta property="og:title" content="{{ page.title }} | {{ config.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:image" content="{{ get_url(path='img/kurse/akupressur_kurs_pferde_768.jpeg') | safe }}">
 {% endblock metatags %}
-{% block headextras %}
-  <meta name="robots">
-{% endblock headextras %}
 
 {% block header %}
-<!-- Page Header -->
-<header class="masthead" style="background-image: url('{{ get_url(path="/img/kurse/akupressur_kurs_pferde_bg.jpeg") }}')">
-  <div class="overlay">
-  </div>
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-10 col-md-10 mx-auto">
-        <div class="page-heading">
-          <h1>Akupressur für Pferde</h1>
-          <span class="subheading">Harmonie und Heilung durch Berührung</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
+{{<praxis.header bild="kurse/akupressur_kurs_pferde_bg" endung="jpeg" titel="Akupressur für Pferde" untertitel="TCVM in Theorie und Praxis" />}}
 {% endblock header %}
 
 {% block content %}

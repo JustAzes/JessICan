@@ -17,7 +17,7 @@ const metricIds = {
   speedIndex: 'speed-index', bytes: 'total-byte-weight',
 };
 const defaultRoutes = [
-  '/', '/behandlung/behandlungsmethoden/', '/behandlung/vorgehen/', '/kurse/',
+  '/', '/behandlung/vorgehen/', '/kurse/',
   '/pages/blog/', '/about/', '/contact/', '/elemente/', '/elemente/hund/',
   '/elemente/holz/', '/quiz/', '/quiz/hund/', '/pages/blog/hund-arthrose/',
 ];
@@ -33,7 +33,7 @@ function options(argv) {
   for (let i = 0; i < argv.length; i++) {
     const argument = argv[i];
     if (argument === '--help' || argument === '-h') {
-      console.log('Usage: node tools/performance/run-lighthouse.mjs [--output DIR] [--runs 1..5] [--routes /,/contact/] [--base-url URL]\n\nDefault: 13 live routes, mobile and desktop, one run per profile. CHROME_PATH selects an existing Chrome executable. Localhost is supported only for tooling smoke tests.');
+      console.log('Usage: node tools/performance/run-lighthouse.mjs [--output DIR] [--runs 1..5] [--routes /,/contact/] [--base-url URL]\n\nDefault: 12 live routes, mobile and desktop, one run per profile. CHROME_PATH selects an existing Chrome executable. Localhost is supported only for tooling smoke tests.');
       process.exit(0);
     }
     if (!['--base-url', '--output', '--routes', '--runs'].includes(argument) || !argv[i + 1]) {

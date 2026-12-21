@@ -1,5 +1,6 @@
 +++
 title = "Vom Darm zum Glück: Wie eine Darmsanierung Ihr Hund gesünder und glücklicher macht"
+description = "Was beeinflusst die Darmflora des Hundes? Der Beitrag erklärt, wie Ernährung, Stress und Alter mit der Verdauung zusammenhängen."
 date = 2023-08-02
 
 draft = false

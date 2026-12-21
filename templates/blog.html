@@ -1,29 +1,23 @@
 {% extends "template.html" %}
-{% block title %}Blog - {{ config.title }}{% endblock title %}
+{% block title %}{{ section.title }}{% if paginator.previous %}, Seite {{ paginator.current_index }}{% endif %} | {{ config.title }}{% endblock title %}
 {% block description %}
-  <meta name="description" content="Blog von Tierheilpraktiker JessICan">
-  <link rel="preload" href="{{ get_url(path='/img/blog-main.avif') }}" as="image" type="image/avif" fetchpriority="high">
+  <meta name="description" content="{{ section.description }}">
 {% endblock description %}
+{% block metatags %}
+  <meta property="og:title" content="{% if term %}{{ term.name }}{% else %}{{ section.title }}{% endif %} | {{ config.title }}">
+  <meta property="og:description" content="{% if term %}Blogbeiträge zum Thema {{ term.name }}{% else %}{{ section.description }}{% endif %}">
+  <meta property="og:url" content="{{ current_url | safe }}">
+  <meta property="og:image" content="{{ get_url(path='img/blog-main.jpeg') | safe }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="{{ config.title }}">
+{% endblock metatags %}
 {% block headextras %}
-  <meta name="robots" content="noindex, follow">
+  {% if paginator.previous %}<meta name="robots" content="noindex, follow">{% endif %}
 {% endblock headextras %}
 
 {% block header %}
-<!-- Page Header -->
-  <header class="masthead" style="background-image: url('{{ get_url(path="/img/blog-main.jpeg") }}'); background-image: image-set(url('{{ get_url(path="/img/blog-main.avif") }}') type('image/avif'), url('{{ get_url(path="/img/blog-main.webp") }}') type('image/webp'), url('{{ get_url(path="/img/blog-main.jpeg") }}') type('image/jpeg'))">
-    <div class="overlay">
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-10 col-md-10 mx-auto">
-          <div class="site-heading">
-            <h1>Spannendes aus meinem Blog</h1>
-            <span class="subheading">Lesen Sie Artikel zu den aktuellsten Themen!</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
+{{<praxis.header bild="blog-main" endung="jpeg" titel="Mein Blog" untertitel="TCVM und Tiergesundheit im Alltag" />}}
 {% endblock header %}
 
 {% block content %}
@@ -35,7 +29,7 @@
           <a href="{{ get_url(path="categories/", trailing_slash=true) }}" title="Blog Kategorien" >Zu den Blog-Kategorien</a>
         </p>
         <p class="introduction">
-          Willkommen auf unserem Blog! Hier finden Sie die neuesten Artikel, die ich zu verschiedenen Themen verfasst haben. Entdecken Sie spannende Informationen, Tipps und Neuigkeiten in meinen Beiträgen und tauchen Sie ein in die Welt der Naturheilkunde für Hunde und Pferde ein. Viel Spaß beim Lesen!
+          Was bedeutet der Fellwechsel für ein Pferd? Wie macht sich Arthrose beim Hund bemerkbar? Hier teile ich Erfahrungen aus meiner Praxis und Einblicke in die <a href="{{ get_url(path='elemente/', trailing_slash=true) }}">fünf Elemente der TCVM</a>.
         </p>
       </div>
     </div>
@@ -47,7 +41,7 @@
           {% for page in paginator.pages | sort(attribute="permalink") | reverse | sort(attribute="date") | reverse %}
           <div class="post-preview">
             {{<post.page_title page author={config.extra.author} />}}
-            <p class="post-summary">{{ page.summary | safe }}</p>
+            <div class="post-summary">{{ page.summary | safe }}</div>
           </div>
           {% endfor %}
         </div>

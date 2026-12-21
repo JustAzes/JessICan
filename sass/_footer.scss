@@ -50,3 +50,17 @@ footer {
 .list-inline-item .social-link {
   vertical-align: middle;
 }
+
+footer {
+  text-align: center;
+  background-color: #f6f8f6;
+  border-top: 1px solid #dce5df;
+  padding: 2.5rem 0;
+  font-size: 1.05rem;
+
+  .praxis-address { margin: 0; line-height: 1.75; }
+  .praxis-links { justify-content: center; margin: 1.4rem 0; }
+  .social-link { height: 44px; width: 44px; background: #24554c; }
+  .praxis-emergency, .copyright { margin: 1.25rem 0 0; font-size: .94rem; }
+  .copyright.text-muted { color: $gray-700 !important; }
+}

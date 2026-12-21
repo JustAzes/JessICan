@@ -1,26 +1,10 @@
 {% extends "template.html" %}
-{% block title %}Über mich - {{ config.title }}{% endblock title %}
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
 {% block description %}
-    <meta name="description" content="Über mich von Tierheilpraktiker JessICan: Akupunktur, Homöopathie, Phytotherapie, Manuelle Therapie, Aromatherapie & Ernährungsberatung für Hund & Pferd">
-    <link rel="preload" href="{{ get_url(path='/img/about.avif') }}" as="image" type="image/avif" fetchpriority="high">
+    <meta name="description" content="{{ page.description }}">
 {% endblock description %}
 {% block header %}
-<!-- Page Header -->
-<header class="masthead" style="background-image: url('{{ get_url(path="/img/about.jpg") }}'); background-image: image-set(url('{{ get_url(path="/img/about.avif") }}') type('image/avif'), url('{{ get_url(path="/img/about.webp") }}') type('image/webp'), url('{{ get_url(path="/img/about.jpg") }}') type('image/jpeg'))">
-  <div class="overlay">
-  </div>
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-10 col-md-10 mx-auto">
-        <div class="page-heading">
-          <h1>Das bin ich - Jessica von JessICan!</h1>
-          <span class="subheading">Und das ist was ich mache.</span>
-          
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
+{{<praxis.header bild="about" endung="jpg" titel="Jessica Gebler" untertitel="Tierheilpraktikerin für Hunde und Pferde" />}}
 {% endblock header %}
 
 {% block content %}

@@ -1,5 +1,6 @@
 +++
 title = "Kurs: Akupressur für Pferde"
+description = "Wie finde ich Akupressurpunkte am Pferd? Ein Einblick in meinen Praxiskurs zur Traditionellen Chinesischen Veterinärmedizin für Pferdehalter."
 date = 2024-04-14
 [taxonomies]
 categories = ["Kurs", "Pferde", "Therapieformen"]
@@ -7,7 +8,7 @@ tags = []
 +++
 
 
-In der faszinierenden Welt der Tiergesundheit gibt es eine Praxis, die nicht nur die physische Verfassung unserer Pferde verbessert, sondern auch eine tiefere Verbindung zwischen Mensch und Tier fördert – die Akupressur.
+Im Akupressurkurs für Pferde lernen Sie, ausgewählte Punkte am Körper zu finden, sanften Druck auszuüben und die Reaktion des Pferdes zu beobachten.
 
 <!-- more -->
 
@@ -32,14 +33,6 @@ In der faszinierenden Welt der Tiergesundheit gibt es eine Praxis, die nicht nur
 </picture>
 
 
-In meinem neuesten **Kurs**, "**Akupressur** für **Pferde**"“" tauchen wir gemeinsam in die faszinierende Welt dieser Heilmethode ein. Der Kurs bietet nicht nur einen umfassenden theoretischen Überblick über die Grundlagen der Traditionellen Chinesischen Veterinärmedizin (TCVM), sondern legt großen Wert auf praktisches Lernen. Unter meiner Anleitung werden Sie lernen, wichtige Akupressurpunkte zu identifizieren und korrekt zu stimulieren, um die Gesundheit und das Wohlbefinden Ihres Pferdes zu unterstützen.
+Die Grundlage für den Kurs bildet die Traditionelle Chinesische Veterinärmedizin (TCVM). Am Pferd zeige ich Ihnen, wie Sie die Akupressurpunkte ertasten können. Anschließend üben wir gemeinsam. Dabei bleibt Zeit für Ihre Fragen und Erfahrungen. Die wichtigsten Übungen erhalten Sie zum Nachlesen als Handout.
 
-Das Ziel des Seminars ist es, Sie mit den notwendigen Kenntnissen und Fähigkeiten auszustatten, damit Sie diese tiefgreifenden Techniken sicher und effektiv bei Ihren Liebsten anwenden können. Darüber hinaus haben Sie die Möglichkeit, individuelle Fragen oder Anliegen einzubringen und in Fallbesprechungen gemeinsam Lösungen zu erarbeiten. Jeder Teilnehmer erhält ein umfangreiches Handout, das als Nachschlagewerk für die Praxis und zur weiteren Vertiefung dient.
-
-Wenn Sie bereit sind, einen ganzheitlichen Ansatz zur Förderung der Gesundheit und des Wohlbefindens Ihres Pferdes zu erkunden, lade ich Sie herzlich ein, sich für meinen Kurs anzumelden. Gemeinsam können wir einen bedeutenden Unterschied im Leben unserer Pferde bewirken.
-
-Für weitere Informationen und zur Anmeldung besuchen Sie bitte meine Kursseite: Akupressur für Pferde - Anmelden und mehr erfahren
-
-<a href="https://tierheilpraxis-jessican.de/kurse/akupressur_kurs_pferde/" title="Akupressur für Pferde">Akupressur für Pferde - Anmelden und mehr erfahren</a>
-
-Ich freue mich darauf, Sie in diesem einzigartigen Workshop begrüßen zu dürfen und gemeinsam die Kunst der Akupressur zu entdecken.
+[Zum Ablauf und zur Teilnahme am Akupressurkurs für Pferde](@/pages/kurse/akupressur_kurs_pferde.md)

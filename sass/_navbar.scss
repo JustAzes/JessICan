@@ -50,9 +50,6 @@
     }
   }
   @media only screen and (min-width: 992px) {
-    -webkit-transition: background-color 0.2s;
-    -moz-transition: background-color 0.2s;
-    transition: background-color 0.2s;
     /* Force Hardware Acceleration in WebKit */
     -webkit-transform: translate3d(0, 0, 0);
     -moz-transform: translate3d(0, 0, 0);
@@ -102,4 +99,40 @@
 .nav-burger {
   margin-left: 0.4rem;
   vertical-align: -0.15em;
+}
+
+#mainNav {
+  a { transition: none; }
+
+  .nav-link[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: .4em;
+    text-decoration-thickness: 2px;
+  }
+
+  @media (min-width: 992px) and (max-width: 1199px) {
+    .navbar-nav > li.nav-item > a { padding-inline: .7rem; }
+    .navbar-brand { padding-inline: 0; }
+  }
+
+  @media (max-width: 991px) {
+    .navbar-brand { font-size: clamp(.94rem, 4.6vw, 1.25rem); margin-right: .25rem; }
+    .navbar-nav > li.nav-item > a { color: $gray-800; padding: .85rem 0; }
+  }
+
+  @media (max-width: 355px) {
+    .navbar-toggler { padding-inline: .45rem; }
+  }
+}
+
+// Auch ohne Skripte bleiben alle Menüpunkte auf kleinen Bildschirmen zugänglich.
+@media (max-width: 991px) and (scripting: none) {
+  #mainNav {
+    position: static !important;
+    .navbar-toggler { display: none; }
+    .navbar-collapse { display: block; }
+    .navbar-nav { flex-flow: row wrap; gap: .25rem 1rem; }
+    .navbar-nav > li.nav-item > a { padding-block: .5rem; }
+  }
+  #mainNav + .praxis-hero { margin-top: 0; }
 }

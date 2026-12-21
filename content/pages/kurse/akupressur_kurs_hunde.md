@@ -1,10 +1,11 @@
 +++
-title = "Akupressur Kurs Hunde"
+title = "Akupressurkurs für Hunde"
+description = "An einem Kurstag lernen Sie die Grundlagen der TCVM kennen und üben, Akupressurpunkte am Hund zu finden. Mit praktischer Anleitung und Handout."
 path = "kurse/akupressur_kurs_hunde"
 template = "kurse/akupressur_kurs_hunde.html"
 +++
 
-Tauchen Sie mit mir in einen **Akupressur**-**Workshop** ein, der darauf ausgerichtet ist, nicht nur akuten und chronischen Beschwerden bei Ihren **Hunden** vorzubeugen und sie zu behandeln, sondern auch das Wohlbefinden zu fördern und die Verbindung zwischen Ihnen und Ihrem **Hund** zu vertiefen. Durch die Anwendung gezielter Berührungstechniken, die auf den Lehren der Traditionellen Chinesischen Veterinärmedizin (TCVM) basieren, werden Sie befähigt, einen entscheidenden Beitrag zur Gesundheitsförderung Ihres Hundes zu leisten. Dieses Seminar ist ideal für Hundebesitzer, die ihr Verständnis für natürliche und ganzheitliche Methoden erweitern möchten.
+Wie zeigt Ihr Hund, welche Berührungen angenehm sind? In diesem **Akupressurkurs** üben wir, kleine Reaktionen wahrzunehmen und den Druck mit den Fingern anzupassen.
 
 ## Kursinhalte
 - **Grundlagen der TCVM**: Erfahren Sie mehr über die philosophischen Grundlagen und praktischen Anwendungen der Traditionellen Chinesischen Veterinärmedizin und wie diese zur Gesundheit Ihres Hundes beitragen können.
@@ -14,13 +15,13 @@ Tauchen Sie mit mir in einen **Akupressur**-**Workshop** ein, der darauf ausgeri
 Jeder Teilnehmer erhält ein detailliertes Handout mit wichtigen Informationen und Anleitungen, das als wertvolle Ressource für die Praxis und weitere Vertiefung dient.
 
 ## Dauer und Teilnahmegebühr
-Genießen Sie einen ganztägigen Kurs von in der Regel 9:00 bis 16:00 Uhr mit mir, inklusive Pausen, fokussiert auf die Gesundheitsförderung Ihres Hundes. Die Teilnahmegebühr beträgt 79€ je Teilnehmer.
+Der Kurstag dauert in der Regel von 9 bis 16 Uhr einschließlich Pausen. Die Teilnahme kostet **79 € pro Person**.
 
-## Sie sind interessiert?
-Kontaktieren Sie mich gerne für weitere Informationen oder zur Kursanmeldung. Bitte beachten Sie, dass für die Durchführung des Kurses eine Mindestteilnehmerzahl von 3 Personen erforderlich ist. Wir können den Kurs mit Ihren eigenen Hunden entweder direkt bei Ihnen im Vereinsgelände individuell planen oder alternativ bei mir durchführen.
+## Ort und Termin
+Ab drei Personen vereinbaren wir gemeinsam einen Kurstag. Wir planen die Übungen mit Ihren eigenen Hunden auf dem Vereinsgelände oder bei mir. Bitte beachten Sie mein [Einsatzgebiet rund um Lichtenberg](../../behandlung/vorgehen/#einsatzgebiet).
 
 <div style="text-align: center;">
   <p>
-    <a href="https://tierheilpraxis-jessican.de/contact/?betreff=Interesse%20Akupressurkurs%20f%C3%BCr%20Hunde#kontaktformular" class="btn btn-info" title="Kontakt">Kontaktieren Sie mich jetzt</a>
+    <a href="../../contact/?betreff=Akupressurkurs%20f%C3%BCr%20Hunde#kontaktformular" class="btn btn-info">Frage zum Kurs</a>
   </p>
 </div>

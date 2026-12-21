@@ -1,5 +1,6 @@
 +++
 title = "Aromatherapie bei Hund und Pferd - Ätherische Öle"
+description = "Wie reagieren Hunde und Pferde auf ätherische Öle? Ein Einblick in die Pflanzenheilkunde, den Geruchssinn und die Auswahl von Düften beim Tier."
 date = 2022-12-14
 [taxonomies]
 categories = ["Hunde", "Pferde", "Therapieformen"]

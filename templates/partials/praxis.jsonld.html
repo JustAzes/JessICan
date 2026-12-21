@@ -1,0 +1,46 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "{{ get_url(path='/', trailing_slash=true) | safe }}#praxis",
+  "name": {{ config.title | json_encode | safe }},
+  "description": "Mobile Tierheilpraxis für Hund und Pferd. Haus- und Stallbesuche bis {{ config.extra.radius_km }} km um Lichtenberg bei Pulsnitz, unter anderem in Radeberg und Großröhrsdorf. Schwerpunkt ist die Traditionelle Chinesische Veterinärmedizin (TCVM).",
+  "url": "{{ get_url(path='/', trailing_slash=true) | safe }}",
+  "image": "{{ get_url(path='img/manuelle_768.jpeg') | safe }}",
+  "logo": "{{ get_url(path='favicons/android-chrome-192x192.png') | safe }}",
+  "founder": {"@type": "Person", "name": "Jessica Gebler", "jobTitle": "Tierheilpraktikerin"},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Wachauer Str. 6",
+    "addressLocality": "Lichtenberg",
+    "addressRegion": "Sachsen",
+    "postalCode": "01896",
+    "addressCountry": "DE"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "@id": "{{ get_url(path='/', trailing_slash=true) | safe }}#standort",
+    "latitude": 51.16852402315845,
+    "longitude": 13.951463445890758
+  },
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": {"@id": "{{ get_url(path='/', trailing_slash=true) | safe }}#standort"},
+    "geoRadius": {{ config.extra.radius_km * 1000 }}
+  },
+  "email": "tierheilpraxis-jessican@gmx.de",
+  "telephone": "+4915143353735",
+  "sameAs": [
+    {% for profile in config.extra.clean_blog_social %}{{ profile.url | json_encode | safe }}{% if not loop.last %},{% endif %}{% endfor %}
+  ],
+  "makesOffer": {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Service",
+      "name": "Haus- und Stallbesuche für Hund und Pferd mit individuellem Behandlungskonzept",
+      "serviceType": "Traditionelle Chinesische Veterinärmedizin (TCVM)",
+      "url": "{{ get_url(path='behandlung/vorgehen/', trailing_slash=true) | safe }}"
+    }
+  }
+}
+</script>

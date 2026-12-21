@@ -21,6 +21,7 @@
 
 {% block headextras %}
 {%- set slugs = ["holz", "feuer", "erde", "metall", "wasser"] -%}
+<link rel="preload" as="font" type="font/woff2" href="{{ get_url(path='fonts/Lora-Bold.woff2') }}" crossorigin>
 <link rel="stylesheet" href="{{ get_url(path='css/elemente.css') }}">
 <script type="application/ld+json">
 {
@@ -97,13 +98,15 @@
           <a class="element-overview-card" href="{{ el.permalink }}">
             <span class="element-overview-media">
               <picture>
+                {% set karte = resize_image(path="img/elemente/" ~ s ~ "-vorderseite.jpg", width=640, op="fit_width", format="avif", quality=62) %}
+                <source type="image/avif" srcset="{{ karte.url | safe }}">
                 <source type="image/webp"
                         srcset="{{ get_url(path='img/elemente/' ~ s ~ '-vorderseite-640.webp') }} 640w, {{ get_url(path='img/elemente/' ~ s ~ '-vorderseite.webp') }} 1200w"
                         sizes="(max-width: 599px) 88vw, (max-width: 991px) 44vw, 280px">
                 <img src="{{ get_url(path='img/elemente/' ~ s ~ '-vorderseite.jpg') }}"
                      width="1200" height="{{ el.extra.front_height }}"
                      alt="Vorderseite der Elementekarte {{ el.extra.element }}-Hund – {{ el.extra.subtitle }}"
-                     loading="{% if loop.index <= 2 %}eager{% else %}lazy{% endif %}" decoding="async">
+                     loading="lazy" fetchpriority="low" decoding="async">
               </picture>
             </span>
             <span class="element-overview-body">
@@ -162,13 +165,12 @@
   <section class="element-cta">
     <div class="element-shell element-cta-inner">
       <div>
-        <p class="element-kicker">Individuell statt Schublade</p>
-        <h2>Du möchtest deinen Hund ganzheitlich begleiten?</h2>
-        <p>Jeder Hund ist einzigartig und kann Anteile mehrerer Elemente zeigen. In der Tierheilpraxis betrachte ich deshalb immer das gesamte Tier, sein Umfeld und seine Vorgeschichte – und leite daraus einen passenden Therapieplan ab.</p>
+        <p class="element-kicker">TCVM in der Praxis</p>
+        <h2>Dein Hund in seiner vertrauten Umgebung</h2>
+        <p>Wie bewegt sich dein Hund, wenn ihr spazieren geht? Wann kommt er zur Ruhe? Beim Hausbesuch sprechen wir über deine Beobachtungen. Zusammen mit der Untersuchung bilden sie die Grundlage für ein individuelles Behandlungskonzept.</p>
       </div>
       <div class="element-cta-actions">
-        <a class="element-button element-button--primary" href="{{ get_url(path='contact/', trailing_slash=true) }}">Termin anfragen</a>
-        <a class="element-button" href="{{ get_url(path='behandlung/behandlungsmethoden/', trailing_slash=true) }}">Meine Leistungen</a>
+        <a class="element-button element-button--primary" href="{{ get_url(path='behandlung/vorgehen/', trailing_slash=true) }}">Ablauf des Vor-Ort-Termins</a>
       </div>
     </div>
   </section>

@@ -1,16 +1,38 @@
 {% extends "template.html" %}
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
 {% block description %}
-    <meta name="description" content="Blogartikel '+{{<post.page_up_title page />}}+' von Tierheilpraktiker JessICan - natürlich gesund!">
-    <link rel="preload" href="{{ get_url(path='/img/blog-pages-bg.webp') }}" as="image" type="image/webp" fetchpriority="high">
+    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ page.title }}{% endif %}">
 {% endblock description %}
+{% block metatags %}
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ page.title }}{% endif %}">
+    <meta property="og:url" content="{{ page.permalink | safe }}">
+    <meta property="og:image" content="{{ get_url(path='img/blog-pages-bg.jpg') | safe }}">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="{{ config.title }}">
+{% endblock metatags %}
 {% block headextras %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ page.title | json_encode | safe }},
+      "url": "{{ page.permalink | safe }}",
+      "datePublished": "{{ page.date }}",
+      {% if page.updated %}"dateModified": "{{ page.updated }}",{% endif %}
+      "author": {"@type": "Person", "name": "Jessica Gebler", "url": "{{ get_url(path='about/', trailing_slash=true) | safe }}"},
+      {% if page.description %}"description": {{ page.description | json_encode | safe }},{% endif %}
+      "publisher": {"@type": "Organization", "@id": "{{ get_url(path='/', trailing_slash=true) | safe }}#praxis", "name": "{{ config.title }}"},
+      "inLanguage": "de-DE"
+    }
+    </script>
 {% endblock headextras %}
-{% block title %}{{<post.page_up_title page />}}{% endblock title %}
-
 
 {% block header %}
 <!-- Page Header -->
-<header class="masthead" style="background-image: url('{{ get_url(path="/img/blog-pages-bg.jpg") }}'); background-image: image-set(url('{{ get_url(path="/img/blog-pages-bg.webp") }}') type('image/webp'), url('{{ get_url(path="/img/blog-pages-bg.jpg") }}') type('image/jpeg'))">
+<header class="masthead masthead--praxis">
+  {{<praxis.cover bild="blog-pages-bg" endung="jpg" />}}
   <div class="overlay"></div>
   <div class="container">
     <div class="row">
@@ -30,7 +52,8 @@
   <div class="container">
     <div class="row">
       <div class="col-lg-10 col-md-10 mx-auto">
-        {{ page.content | safe }}
+        {# Auch in lokalen Builds und Vorschauen bleiben ältere Links und Artikelbilder auf derselben Domain. #}
+        {{ page.content | replace(from="https://tierheilpraxis-jessican.de/img/", to="/img/") | replace(from="https://tierheilpraxis-jessican.de/pages/", to=config.base_url ~ "/pages/") | safe }}
         <hr style="border-color: green">
         <div class="text-center">
           <strong>“Auch ein langer Weg beginnt mit dem ersten Schritt.”</strong>

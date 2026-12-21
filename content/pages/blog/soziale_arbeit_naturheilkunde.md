@@ -1,5 +1,6 @@
 +++
 title = "Naturheilkunde und Sozialarbeit im Einklang"
+description = "Wie prägt die Sozialarbeit meinen Blick auf Mensch und Tier? Warum ich beim ersten Gespräch nach dem Alltag und dem Umfeld des Tieres frage."
 date = 2022-12-02
 [taxonomies]
 categories = ["Naturheilkunde"]

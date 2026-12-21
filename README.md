@@ -5,6 +5,50 @@ reduzierte Bootstrap-5.3.8-CSS-Datei. JavaScript und Schriften werden lokal
 ausgeliefert. Es sind keine npm-Abhängigkeiten oder Zugangsdaten für den lokalen
 Build erforderlich.
 
+## Informationen zur Praxis pflegen
+
+In `config.toml` unter `[extra]` steuern zwei Angaben die regulären Praxisseiten.
+
+- Mit `aufnahmestopp = true` erscheint der Hinweis auf der Startseite, unter
+  „Ablauf“ und im Kontaktbereich. Sobald wieder Kapazitäten frei sind,
+  auf `false` setzen und die Website neu bauen.
+- `radius_km = 30` gibt den Umkreis ab Lichtenberg bei Pulsnitz an. Für die
+  Suchmaschinen wandelt das Template die Kilometer automatisch in Meter um.
+  Bei einer Änderung auch die genannten Beispielorte im Text prüfen.
+
+Den Ablauf und die häufigen Fragen enthält `content/pages/vorgehen.md`. Die
+Fragen werden auch für die strukturierten Daten verwendet. Die Kostenhinweise
+in `templates/vorgehen.html` beziehen sich auf die Behandlung, Anfahrt und
+mögliche Zusatzleistungen. Die Teilnahmegebühren stehen separat bei den Kursen.
+Die bisherige Methodenadresse führt mit einem sofortigen HTML-Redirect und
+Canonical-Link auf `/behandlung/vorgehen/`. Die statischen Designentwürfe unter
+`static/prototyp/` sind nicht indexierbar und übernehmen keine Konfigurationswerte.
+
+### Lokale Suche und Google Maps
+
+Die Praxisdaten in `templates/partials/praxis.jsonld.html`, die Kontaktseite
+und das Impressum sollten mit dem Google-Unternehmensprofil übereinstimmen.
+Für die mobile Praxis im Profil die tatsächlich bedienten Orte oder Postleitzahlen
+als Einzugsgebiet pflegen. Die Geschäftsadresse bei fehlendem Kundenempfang
+im Profil ausblenden. Änderungen am Quelltext aktualisieren das Profil nicht
+automatisch. Eine Google-Karte wird nicht eingebunden.
+
+### Kontakt und Datenschutz
+
+Die Daten gehen erst nach lokaler Formularprüfung und bewusstem Absenden
+per HTTPS an die in `formspree_url` hinterlegte Adresse. Die Kenntnisnahme der
+Datenschutzhinweise bleibt lokal. Der Browser übermittelt dabei weder Cookies
+noch einen Referrer und öffnet keine externe Bestätigungsseite. Ohne JavaScript
+sind Telefon und die direkte GMX-Adresse verfügbar. In Links zur Vorbelegung
+nur allgemeine Kurstexte verwenden, da URL-Parameter in Serverprotokollen
+auftauchen können.
+
+Der Empfänger der Formularbenachrichtigung ist bei Formspree eingestellt.
+Postfach (Gmail), Kontotyp, Auftragsverarbeitung, Drittlandübermittlungen und
+Löschfristen müssen mit der tatsächlichen Konfiguration der Praxis abgeglichen
+werden. Bei Änderungen bitte die Hinweise im Kontaktformular und in
+`content/impressum.md` gemeinsam aktualisieren.
+
 ## Installation und Start
 
 Benötigt werden Bash, curl, tar, ein SHA-256-Werkzeug und Python 3.11 oder neuer.
@@ -79,8 +123,9 @@ Standarddarstellung der neuen Version anzupassen.
 
 ## Hero-Bilder neu komprimieren
 
-Die AVIF-Hintergründe für Über mich und den Blogindex werden aus den vorhandenen
-WebP-Dateien bei identischer Auflösung und unverändertem Bildausschnitt erzeugt:
+Die großen AVIF-Titelbilder für „Über mich“, Blog, Kontakt und „Ablauf“
+werden aus den vorhandenen WebP-Dateien bei identischer Auflösung und
+unverändertem Bildausschnitt erzeugt.
 
 ```bash
 bash tools/encode-hero-images.sh
@@ -90,9 +135,12 @@ Dieser optionale Wartungsschritt benötigt ImageMagick 7 sowie FFmpeg/ffprobe 7
 oder neuer mit dem `libaom-av1`-Encoder und Python 3. Der normale Zola-Build und
 das Deployment benötigen diese Bildwerkzeuge nicht. Das Skript verwendet die
 festgelegten Farb- und Kompressionsparameter, prüft AVIF-Format und Pixelmaße
-und ersetzt ausschließlich `about.avif` und `blog-main.avif`. Die bestehenden
-WebP-/JPEG-Fallbacks bleiben erhalten. Nach Änderungen Darstellung und
-Lighthouse-Ergebnisse erneut prüfen; AVIF-Kompression ist verlustbehaftet.
+und ersetzt ausschließlich `about.avif`, `blog-main.avif`, `contact.avif` und
+`vorgehen_1024.avif`. Die bestehenden WebP-/JPEG-Fallbacks bleiben erhalten.
+Bei schmalen Bildschirmen lädt der Browser eine kleine AVIF-Version, die Zola
+beim Build aus dem JPEG erzeugt. Das Verzeichnis `static/processed_images/`
+ist ein lokaler Cache. Die erzeugten Dateien gelangen mit dem Build auf Pages.
+Nach Änderungen Darstellung und Lighthouse-Ergebnisse prüfen.
 
 ## Migration und Browser prüfen
 
@@ -106,8 +154,10 @@ python3 tools/verify-migration.py /pfad/zum/bisherigen-build .tools/site
 Für optionale Browserprüfungen werden Playwright, Pillow und Chromium benötigt.
 Die vorbereitete Cloud-Umgebung enthält diese Werkzeuge bereits. Der Standardmodus
 lädt die angegebenen lokalen Build-Dateien. Die separat aufgeführten Live-Prüfungen
-laden echte Produktionsantworten über HTTPS. Kontaktformulare werden in beiden
-Modi nicht abgeschickt.
+laden echte Produktionsantworten über HTTPS. Der lokale Test simuliert den
+Formularversand mit Fehler- und Erfolgsantworten im Browser. Im Live-Modus
+wird nur die Eingabeprüfung ausgeführt. In beiden Fällen erreicht keine
+Nachricht Formspree.
 
 ```bash
 python3 tools/check-browser.py .tools/site
@@ -156,7 +206,21 @@ CHROME_PATH=/usr/bin/chromium node tools/performance/run-lighthouse.mjs \
   --output .tools/lighthouse --runs 1
 ```
 
-Diese Messung braucht direkten Netzzugang zur Produktionsdomain. Für lokale
-Funktionsprüfungen kann `--base-url http://127.0.0.1:1111` angegeben werden;
-lokale Ergebnisse sind keine Live-PageSpeed-Messungen. Mehrere Wiederholungen
-lassen sich mit `--runs 3` ausführen, einzelne Seiten mit `--routes /,/contact/`.
+Diese Messung braucht direkten Netzzugang zur Produktionsdomain. Ein lokaler Vergleich verwendet einen statischen Build mit lokaler
+Basis-URL. Die folgenden Befehle starten den Server für die Messung.
+
+```bash
+.tools/bin/zola build --base-url http://127.0.0.1:8082 --output-dir .tools/local --force
+python3 -m http.server 8082 --bind 127.0.0.1 --directory .tools/local
+```
+
+In einem zweiten Terminal startet der Test mit dem lokalen Ziel.
+
+```bash
+CHROME_PATH=/usr/bin/chromium node tools/performance/run-lighthouse.mjs \
+  --base-url http://127.0.0.1:8082 --output .tools/lighthouse/local --runs 1
+```
+
+Lokale Ergebnisse bilden das Hosting auf GitHub Pages nicht ab. Mehrere
+Wiederholungen lassen sich mit `--runs 3` ausführen, einzelne Seiten mit
+`--routes /,/contact/`.

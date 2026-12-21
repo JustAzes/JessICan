@@ -1,5 +1,6 @@
 +++
 title = "Allergien bei Tieren: Ein umfassender Leitfaden"
+description = "Wie äußert sich eine Allergie beim Tier? Ein Überblick über mögliche Auslöser, die tierärztliche Diagnose und den Umgang mit allergieauslösenden Reizen."
 date = 2023-08-03
 
 draft = false

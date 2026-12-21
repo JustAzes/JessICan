@@ -1,0 +1,29 @@
+{# Für schmale Displays verkleinert Zola das Titelbild bereits beim Build.
+   Die vier großen AVIF-Bilder erzeugt tools/encode-hero-images.sh. #}
+{% component praxis.cover(bild, endung) %}
+{% set original = "img/" ~ bild ~ "." ~ endung %}
+{% set small = resize_image(path=original, width=896, op="fit_width", format="avif", quality=56) %}
+<picture class="praxis-cover">
+  <source type="image/avif" media="(max-width: 800px)" srcset="{{ small.url | safe }}">
+  {% if bild in ["about", "blog-main", "contact", "vorgehen_1024"] %}
+    <source type="image/avif" srcset="{{ get_url(path='img/' ~ bild ~ '.avif') }}">
+  {% endif %}
+  {% if bild != "kurse/akupressur_kurs_pferde_bg" %}
+    <source type="image/webp" srcset="{{ get_url(path='img/' ~ bild ~ '.webp') }}">
+  {% endif %}
+  <img alt="" fetchpriority="high" src="{{ get_url(path=original) }}">
+</picture>
+{% endcomponent praxis.cover %}
+
+{% component praxis.header(bild, endung, titel, untertitel) %}
+<header class="masthead masthead--praxis">
+  {{<praxis.cover bild endung />}}
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="page-heading">
+      <h1>{{ titel }}</h1>
+      <span class="subheading">{{ untertitel }}</span>
+    </div>
+  </div>
+</header>
+{% endcomponent praxis.header %}

@@ -1,5 +1,6 @@
 +++
 title = "Bewegungsschmerzen und Steifheit bei Hunden - Arthrose"
+description = "Welche Anzeichen können auf Arthrose beim Hund hindeuten? Ein Überblick über Gelenkbeschwerden, die tierärztliche Diagnose und den Alltag mit Arthrose."
 date = 2023-02-17
 [taxonomies]
 categories = ["Hunde", "Tiergesundheit", "Naturheilkunde", "Therapieformen"]

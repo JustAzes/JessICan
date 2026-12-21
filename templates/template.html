@@ -2,16 +2,19 @@
 <html lang="de">
 
 <head>
-    <meta charset="utf-8">  
-    {% block description %}
-    <meta name="description" content="Tierheilpraktiker JessICan: Naturheilkunde, Tiertherapie & Ernährungsberatung für Hund & Pferd in Dresden, Kamenz, Bautzen und Umgebung">
-    {% endblock description %}
-    <meta name="keywords" content="Tierheilpraktiker, Tiertherapie, Tierheilpraxis, Hund, Pferd, Akupunktur, Laserakupunktur, Traditionell Chinesische Medizin, Homöopathie, Phytotherapie, Manuelle Therapie, Aromatherapie, Ernährungsberatung, Dresden, Kamenz, Bautzen,">
-    <meta name="author" content="Jessi von JessICan">
-    
-    <meta name="handheldfriendly" content="true">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!--<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> -->
+    <meta name="referrer" content="no-referrer">
+    {# Nur zola serve fügt die Konfiguration für das automatische Neuladen ein. #}
+    {% if config.mode == "serve" %}
+      {% set port = config.base_url | split(pat=":") | last | replace(from="/", to="") %}
+      {% set reload = "window.LiveReloadOptions={host:window.location.hostname,port:" ~ port ~ ",mindelay:10};" %}
+    {% endif %}
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'{% if config.mode == "serve" %} 'sha256-{{ get_hash(literal=reload, sha_type=256, base64=true) | safe }}'{% endif %}; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'self'{% if current_path == '/contact/' %} {{ config.extra.formspree_url }}{% endif %}; frame-src 'none'; object-src 'none'; form-action 'none'">
+    {% block description %}
+    <meta name="description" content="{{ config.description }}">
+    {% endblock description %}
+    <meta name="author" content="Jessica Gebler">
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="google-site-verification" content="YX7kAks4UBGTJOeaJJAGj9WQ2CWRTOo3pQWF79swXco" />
     <meta name="msvalidate.01" content="67A95D8594D5928A2E6EDE658B543633" />
@@ -36,118 +39,41 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ get_url(path="favicons/favicon-16x16.png") }}">
     <link rel="manifest" href="{{ get_url(path="favicons/site.webmanifest") }}">
     <link rel="mask-icon" href="{{ get_url(path="favicons/safari-pinned-tab.svg") }}" color="#5bbad5">
-    {% block analytics %}{% endblock analytics %}
     {% block metatags %}
-    <meta property="og:title" content="Tierheilpraktiker JessICan - natürlich gesund! Hund & Pferd">
-    <meta property="og:description" content="Tierheilpraktiker JessICan: Akupunktur, Homöopathie, Phytotherapie, Manuelle Therapie, Aromatherapie & Ernährungsberatung für Hund & Pferd">
-    <meta property="og:image" content="https://tierheilpraxis-jessican.de/img/home-bg_large.jpeg">
-    <meta property="og:url" content="https://tierheilpraxis-jessican.de">
+    <meta property="og:title" content="{% if page and page.title %}{{ page.title }} | {% endif %}{{ config.title }}">
+    <meta property="og:description" content="{% if page and page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}">
+    <meta property="og:image" content="{{ get_url(path='img/home-bg_large.jpeg') | safe }}">
+    {% if current_url %}<meta property="og:url" content="{{ current_url | safe }}">{% endif %}
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
-    <meta property="og:site_name" content="Tierheilpraxis JessICan">
+    <meta property="og:site_name" content="{{ config.title }}">
+    <meta name="twitter:card" content="summary_large_image">
     {% endblock metatags %}
-    {% block headextras %}
-    {% endblock headextras %}
-     <!--Schema für das Business-->
-     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "@id": "{{ get_url(path="/") }}#praxis",
-        "name": "Tierheilpraxis JessICan",
-        "alternateName": "Tierheilpraxis JessICan - natürlich gesund!",
-        "description": "Mobile Tierheilpraxis für Hund und Pferd: Naturheilkunde, Akupunktur, TCVM und Ernährungsberatung als Hausbesuch in Lichtenberg, Radeberg, Pulsnitz, Dresden, Kamenz, Bautzen und Umgebung.",
-        "image": "{{ get_url(path="img/home-bg_large.jpeg") }}",
-        "logo": "{{ get_url(path="favicons/android-chrome-192x192.png") }}",
-        "url": "{{ get_url(path="/") }}",
-        "founder": {"@type": "Person", "name": "Jessica Gebler", "jobTitle": "Tierheilpraktikerin"},
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Wachauer Str. 6",
-          "addressLocality": "Lichtenberg",
-          "addressRegion": "Sachsen",
-          "postalCode": "01896",
-          "addressCountry": "DE"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 51.16852402315845,
-          "longitude": 13.951463445890758
-        },
-        "email": "tierheilpraxis-jessican@gmx.de",
-        "telephone": "+4915143353735",
-        "priceRange": "€€",
-        "currenciesAccepted": "EUR",
-        "paymentAccepted": "Überweisung",
-        "sameAs": [
-          "https://www.instagram.com/jessican_natuerlich/",
-          "https://facebook.com/tierheilpraxisjessican"
-        ],
-        "openingHoursSpecification": [{
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-          "opens": "08:00",
-          "closes": "18:00"
-        }],
-        "availableLanguage": "de",
-        "serviceType": "Mobiler Tierheilpraktiker für Hund und Pferd",
-        "areaServed": [
-          {"@type": "City", "name": "Radeberg"},
-          {"@type": "City", "name": "Pulsnitz"},
-          {"@type": "City", "name": "Großröhrsdorf"},
-          {"@type": "City", "name": "Königsbrück"},
-          {"@type": "City", "name": "Arnsdorf"},
-          {"@type": "City", "name": "Ottendorf-Okrilla"},
-          {"@type": "City", "name": "Dresden"},
-          {"@type": "City", "name": "Kamenz"},
-          {"@type": "City", "name": "Bautzen"},
-          {"@type": "City", "name": "Bischofswerda"},
-          {"@type": "City", "name": "Radeburg"},
-          {"@type": "City", "name": "Wachau"}
-        ],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Behandlungsmethoden",
-          "itemListElement": [
-            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Akupunktur und Laserakupunktur für Hund und Pferd"}},
-            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Traditionelle Chinesische Veterinärmedizin (TCVM)"}},
-            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bioresonanztherapie für Hund und Pferd"}},
-            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ernährungsberatung für Hund und Pferd"}},
-            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Phytotherapie und Homöopathie"}},
-            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Laboranalysen über Partnerlabor"}}
-          ]
-        },
-        "knowsAbout": [
-          "Traditionelle Chinesische Veterinärmedizin",
-          "Akupunktur beim Hund",
-          "Akupunktur beim Pferd",
-          "Bioresonanzanalyse",
-          "Ernährungsberatung für Hunde",
-          "Fünf-Elemente-Lehre"
-        ]
-      }
-    </script>
+    {% block headextras %}{% endblock headextras %}
+    {% if current_path in ["/", "/contact/", "/behandlung/vorgehen/", "/about/"] %}
+      {% include "partials/praxis.jsonld.html" %}
+    {% endif %}
 </head>
 
 <body{% block bodyclass %}{% endblock bodyclass %}>
   {% block navigation %}
 
   <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav" aria-label="Hauptmenü">
     <div class="container">
-      <a class="navbar-brand" href="{{ config.base_url }}">{{config.title}}</a>
+      <a class="navbar-brand" href="{{ get_url(path='/', trailing_slash=true) }}">{{config.title}}</a>
       <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
         data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
-        aria-label="MENU">
-        Menu
+        aria-label="Menü">
+        Menü
         <svg class="nav-burger" viewBox="0 0 448 512" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 132h416c8.8 0 16-7.2 16-16V76c0-8.8-7.2-16-16-16H16C7.2 60 0 67.2 0 76v40c0 8.8 7.2 16 16 16zm0 160h416c8.8 0 16-7.2 16-16v-40c0-8.8-7.2-16-16-16H16c-8.8 0-16 7.2-16 16v40c0 8.8 7.2 16 16 16zm0 160h416c8.8 0 16-7.2 16-16v-40c0-8.8-7.2-16-16-16H16c-8.8 0-16 7.2-16 16v40c0 8.8 7.2 16 16 16z"/></svg>
       </button>
       <div class="collapse navbar-collapse" id="navbarResponsive">
         <ul class="navbar-nav ml-auto">
           {% for item in config.extra.clean_blog_menu %}
+          {% set link = item.url | replace(from="$BASE_URL", to=config.base_url) %}
           <li class="nav-item">
-            <a class="nav-link"
-              href="{{ item.url | replace(from="$BASE_URL", to=config.base_url) }}">{{ item.name }}</a>
+            <a class="nav-link" href="{{ link }}"{% if current_url == link %} aria-current="page"{% endif %}>{{ item.name }}</a>
           </li>
           {% endfor %}
         </ul>
@@ -175,8 +101,7 @@
   </header>
   {% endblock header %}
 
-  {# Hauptbereich. Templates, die selbst ein <main> mitbringen (Elemente, Quiz,
-     Preise), überschreiben main_open/main_close mit einem leeren Block. #}
+  {# Templates mit eigenem <main> überschreiben main_open und main_close. #}
   {% block main_open %}<main id="inhalt">{% endblock main_open %}
   {% block content %}
   <!-- Main Content -->
@@ -190,13 +115,20 @@
   {% endblock content %}
   {% block main_close %}</main>{% endblock main_close %}
 
-  <hr>
-
   <!-- Footer -->
   <footer>
     <div class="container">
       <div class="row">
         <div class="col-lg-10 col-md-10 mx-auto">
+          <p class="praxis-address"><strong>{{ config.title }} · Jessica Gebler</strong><br>
+            Wachauer Str. 6, 01896 Lichtenberg bei Pulsnitz<br>
+            Behandlungen bei Ihnen zu Hause oder im Stall
+          </p>
+          <div class="praxis-links">
+            <a href="{{ get_url(path='contact/', trailing_slash=true) }}">Kontakt</a>
+            <a href="{{ get_url(path='impressum/', trailing_slash=true) }}">Impressum</a>
+            <a href="{{ get_url(path='impressum/', trailing_slash=true) }}#datenschutz">Datenschutz</a>
+          </div>
           <ul class="list-inline text-center">
             {% for item in config.extra.clean_blog_social %}
             <li class="list-inline-item">
@@ -210,18 +142,8 @@
               </a>
             </li>
             {% endfor %}
-          </ul> 
-          <div style="text-align: center;" >
-            <p>
-              <a href="{{ get_url(path="contact/", trailing_slash=true) }}" class="btn btn-info" title="Kontakt">Kontakt</a>
-            </p>
-            <p>
-              Bei lebensbedrohlichen Notfällen wenden Sie sich bitte umgehend an einen Tierarzt oder eine Tierklinik.
-            </p>
-          </div>
-          <div style="text-align: center;" >
-            <a href="{{ get_url(path="/impressum/", trailing_slash=true) }}" title="Impressum und Datenschutz">Impressum und Datenschutz</a>
-          </div>
+          </ul>
+          <p class="praxis-emergency">Im Notfall wenden Sie sich bitte sofort an eine Tierarztpraxis oder Tierklinik.</p>
           <p class="copyright text-muted">
             {% block copyright %}
               Copyright &copy; JessICan

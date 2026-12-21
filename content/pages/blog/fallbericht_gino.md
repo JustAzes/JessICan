@@ -1,5 +1,6 @@
 +++
 title = "Die Odyssee von Gino – Ein Pferd gegen seine Atemwegserkrankung"
+description = "Was es für uns bedeutete, als mein Lewitzer Pony Gino an den Atemwegen erkrankte. Ein persönlicher Erfahrungsbericht aus unserem Stallalltag."
 date = 2023-06-24
 
 draft = false

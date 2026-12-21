@@ -3,14 +3,14 @@
 {% block title %}Welches Element ist dein Pferd? Element-Quiz | {{ config.title }}{% endblock title %}
 
 {% block description %}
-<meta name="description" content="Interaktives Element-Quiz für Pferdebesitzer: 19 Fragen aus dem Stallalltag zeigen, welchem der fünf TCM-Elemente – Holz, Feuer, Erde, Metall oder Wasser – dein Pferd am ehesten entspricht. Mit Auswertung für Mischtypen.">
+<meta name="description" content="Interaktives Element-Quiz für Pferdebesitzer: 19 Fragen aus dem Stallalltag zeigen, welchem der fünf TCVM-Elemente – Holz, Feuer, Erde, Metall oder Wasser – dein Pferd am ehesten entspricht. Mit Auswertung für Mischtypen.">
 {% endblock description %}
 
 {% block canonical %}<link rel="canonical" href="{{ page.permalink | safe }}">{% endblock canonical %}
 
 {% block metatags %}
 <meta property="og:title" content="Welches Element ist dein Pferd? | {{ config.title }}">
-<meta property="og:description" content="19 kurze Fragen aus dem Stallalltag – am Ende erfährst du, welchem der fünf TCM-Elemente dein Pferd am ehesten entspricht.">
+<meta property="og:description" content="19 kurze Fragen aus dem Stallalltag – am Ende erfährst du, welchem der fünf TCVM-Elemente dein Pferd am ehesten entspricht.">
 <meta property="og:image" content="{{ get_url(path='img/quiz/holz.jpg') | safe }}">
 <meta property="og:url" content="{{ page.permalink | safe }}">
 <meta property="og:type" content="website">
@@ -80,9 +80,8 @@
 
   <section class="quiz-questions">
     <div class="quiz-shell">
-      <form id="quizForm" novalidate>
-        <div id="quizContainer"></div>
-      </form>
+      <div id="quizContainer"></div>
+      <noscript>Für das Quiz brauchst du JavaScript. Die <a href="{{ get_url(path='elemente/', trailing_slash=true) }}">fünf Elemente</a> kannst du auch ohne JavaScript kennenlernen.</noscript>
     </div>
 
     <div class="quiz-submit">
@@ -93,7 +92,7 @@
     </div>
 
     <div class="quiz-shell">
-      <p class="quiz-hint">Dieses Quiz ersetzt keine Diagnose. Es hilft, Tendenzen einzuordnen. Für eine individuelle Einschätzung <a href="{{ get_url(path='contact/', trailing_slash=true) }}">sprich mich gern an</a>.</p>
+      <p class="quiz-hint">Deine Antworten werden nur in deinem Browser ausgewertet. Das Ergebnis dient zur Orientierung und ersetzt keine Diagnose.</p>
     </div>
   </section>
 
@@ -104,9 +103,9 @@
       <article class="quiz-result-card" id="resultCard" hidden>
         <header class="quiz-result-head">
           <div class="quiz-result-images">
-            <img id="resultImg1" src="" alt="" width="1024" height="1536" hidden>
+            <img id="resultImg1" alt="" width="1024" height="1536" hidden>
             <span class="quiz-result-plus" id="mixPlus" aria-hidden="true" hidden>+</span>
-            <img id="resultImg2" src="" alt="" width="1024" height="1536" hidden>
+            <img id="resultImg2" alt="" width="1024" height="1536" hidden>
           </div>
           <div>
             <p class="quiz-result-kicker" id="resultKicker">Dein Ergebnis</p>
@@ -117,9 +116,8 @@
         <div class="quiz-result-body">
           <div id="resultText"></div>
           <div class="quiz-result-actions">
-            <a class="quiz-button quiz-button--primary" href="{{ get_url(path='contact/', trailing_slash=true) }}">Termin anfragen</a>
-            <a class="quiz-button" href="{{ get_url(path='behandlung/behandlungsmethoden/', trailing_slash=true) }}">Meine Leistungen</a>
-            <a class="quiz-button" href="{{ get_url(path='elemente/', trailing_slash=true) }}">Mehr zu den Elementen</a>
+            <a class="quiz-button quiz-button--primary" href="{{ get_url(path='elemente/', trailing_slash=true) }}">Mehr zu den Elementen</a>
+            <a class="quiz-button" href="{{ get_url(path='behandlung/vorgehen/', trailing_slash=true) }}#behandlungskonzept">Wie ein individuelles Behandlungskonzept entsteht</a>
           </div>
         </div>
       </article>
@@ -139,6 +137,7 @@
   <div hidden>
       <script id="quizData" type="application/json">
       {
+        "imgBase": "{{ get_url(path='img/quiz/', trailing_slash=true) | safe }}",
         "total": 19,
         "questions": [
           {
@@ -340,136 +339,121 @@
 {% endblock content %}
 
 {% block extrascripts %}
-  <script>
-    window.QUIZ_CONFIG = {
-      imgBase: "{{ get_url(path='img/quiz') }}/",
-      contactUrl: "{{ get_url(path='contact/', trailing_slash=true) }}",
-      methodsUrl: "{{ get_url(path='behandlung/behandlungsmethoden/', trailing_slash=true) }}",
-      elementsUrl: "{{ get_url(path='elemente/', trailing_slash=true) }}",
-      animal: "Pferd",
-      animalPossessive: "dein Pferd"
-    };
-
-    window.QUIZ_TEXTS = (function () {
-      var singleHTML = {
-        'Holz': `
-          <p><strong>Kurzprofil:</strong> Athletisch, zielstrebig, manchmal stur – ein Pferd mit natürlichem Vorwärtsdrang und Führungswillen.</p>
-          <ul>
-            <li><strong>Stärken:</strong> Mut, Energie, klare Zielorientierung, gute Leistungsbereitschaft.</li>
-            <li><strong>Herausforderungen:</strong> Ungeduld, Druck kann zu Gegendruck werden, Frust bei Langeweile.</li>
-          </ul>
-          <p><strong>Training & Umgang:</strong> Kurze, klare Aufgaben mit sichtbarem Ziel. Abwechslung in der Arbeit (Übergänge, Tempowechsel, Stangen/Cavaletti, kleine Parcours).
-          Lass es Aufgaben „lösen“, statt es auszubremsen. Fehler möglichst <em>in</em> der Aufgabe auflösen (z. B. noch einmal korrekt anreiten), dann großzügig loben.</p>
-          <p><strong>Management:</strong> Viel freie Bewegung, regelmäßige Auslastung, klare Führungsimpulse im Alltag. Pausen bewusst geben, damit der Kopf runterfahren kann.</p>
-          <p class="mb-0"><em>Merksatz:</em> Führung, Aufgabe, Auslauf – dann spielt das Holz-Pferd seine Stärke aus.</p>
-        `,
-        'Feuer': `
-          <p><strong>Kurzprofil:</strong> Kontaktfreudig, emotional, „Show-Talent“ – liebt Menschen und Aufmerksamkeit.</p>
-          <ul>
-            <li><strong>Stärken:</strong> Ausstrahlung, schnelle Motivation, Lernfreude über Spaß.</li>
-            <li><strong>Herausforderungen:</strong> Übererregung, kurze Konzentrationsfenster, kann „drüber“ werden.</li>
-          </ul>
-          <p><strong>Training & Umgang:</strong> Kurze, spielerische Sequenzen mit klarem Anfang/Ende. Viel positives Feedback, ruhige Atem-/Entspannungssignale etablieren.
-          Reize dosieren, klare Pausen einbauen, Aufgaben variieren – lieber 3×5 Minuten als 1×15 Minuten.</p>
-          <p><strong>Management:</strong> Strukturierte, aber freundliche Umgebung. Reizflut begrenzen, soziale Kontakte positiv nutzen, ruhige „Runterfahr-Momente“ schaffen.</p>
-          <p class="mb-0"><em>Merksatz:</em> Freude lenken statt bremsen – dann bleibt das Feuer warm, nicht heiß.</p>
-        `,
-        'Erde': `
-          <p><strong>Kurzprofil:</strong> Gelassen, freundlich, bindungsstark – der verlässliche Teamplayer.</p>
-          <ul>
-            <li><strong>Stärken:</strong> Nervenstärke, Geduld, hohe Kooperationsbereitschaft.</li>
-            <li><strong>Herausforderungen:</strong> Trägheit, Antrieb fehlt manchmal, neigt zum „Kuschelkurs“ – und ggf. zu Pfunden.</li>
-          </ul>
-          <p><strong>Training & Umgang:</strong> Ruhig, klar, wiederholbar. Kleine Ziele Schritt für Schritt. Spaziergänge, Bodenarbeit, gleichmäßige Gymnastik, leichte Stangenarbeit – Motivation gern über Nähe und Futter (dosiert!).</p>
-          <p><strong>Management:</strong> Feste Routinen, Herdenkontakt, gutes Futtermanagement. Langsame Steigerungen werden gut akzeptiert.</p>
-          <p class="mb-0"><em>Merksatz:</em> Harmonie schafft Leistung – in Ruhe wächst die Qualität.</p>
-        `,
-        'Metall': `
-          <p><strong>Kurzprofil:</strong> Ordentlich, korrekt, ritualtreu – liebt klare Regeln und saubere Ausführung.</p>
-          <ul>
-            <li><strong>Stärken:</strong> Präzision, Stabilität, Verlässlichkeit, gutes Gedächtnis.</li>
-            <li><strong>Herausforderungen:</strong> Stress bei Chaos, festhält an Mustern, Spannung bei Unklarheit.</li>
-          </ul>
-          <p><strong>Training & Umgang:</strong> Kleinschrittige Kriterien, konsequentes Signal-Timing, nachvollziehbare Steigerungen. Qualität vor Quantität; häufiger „Reset“ in bekannte Übungen.</p>
-          <p><strong>Management:</strong> Klare Abläufe (Füttern, Raus-Rein, Training), ruhige Umgebung, wenige unvorhersehbare Änderungen.</p>
-          <p class="mb-0"><em>Merksatz:</em> Erst Ordnung, dann Leistung – und Präzision wird zur Stärke.</p>
-        `,
-        'Wasser': `
-          <p><strong>Kurzprofil:</strong> Vorsichtig, feinfühlig, loyal – Sicherheit steht immer an erster Stelle.</p>
-          <ul>
-            <li><strong>Stärken:</strong> Tiefe Bindung möglich, sehr feine Kommunikation, verlässliche Ausdauer in sicherem Rahmen.</li>
-            <li><strong>Herausforderungen:</strong> Ängstlichkeit, Rückzug, Überforderung durch Reizflut.</li>
-          </ul>
-          <p><strong>Training & Umgang:</strong> Sicherheit schaffen (Kontext, Person, Ritual). In kleinen Schritten exponieren, Wahlmöglichkeiten bieten (Distanz, Tempo).
-          Ruhige Stimme, klare Struktur, viel Bestätigung für Mut-Momente.</p>
-          <p><strong>Management:</strong> Vertraute Herde, feste Bezugspersonen, überschaubare Reize. „Safe Spaces“ (Orte/Handlungen) definieren.</p>
-          <p class="mb-0"><em>Merksatz:</em> Sicherheit gebiert Mut – langsam ist hier schnell.</p>
-        `
-      };
-
-      var mixHTML = {
-        'Holz+Feuer': `
-          <p><strong>Mischtyp Holz + Feuer:</strong> Leistungsbereit mit Ausstrahlung – Power trifft gute Laune.</p>
-          <p><strong>Training:</strong> Zielgerichtete Aufgaben mit Spaß-Momenten kombinieren (z. B. Übergänge + kurze Spielsequenz).
-          Klare Start/Stop-Signale, damit die Energie gerahmt bleibt. Lieber mehrere kurze Sets.</p>
-          <p><strong>Management:</strong> Ausreichend Bewegung, positive soziale Kontakte, Reize dosieren, weil „zu viel Party“ sonst kippen kann.</p>
-        `,
-        'Holz+Erde': `
-          <p><strong>Mischtyp Holz + Erde:</strong> Tatkraft mit ruhigem Kern – arbeitswillig, dabei ausgeglichen.</p>
-          <p><strong>Training:</strong> Fordernde Aufgaben (Ziele!) wechseln mit Wohlfühl-Phasen (Schrittrunde, Putzen).
-          So bleibt die Motivation hoch, ohne zu verspannen.</p>
-          <p><strong>Management:</strong> Viel Bewegungsangebot, klare Routinen und gutes Futtermanagement – dann kommt Substanz zur Kraft.</p>
-        `,
-        'Holz+Metall': `
-          <p><strong>Mischtyp Holz + Metall:</strong> Antrieb trifft Präzision – ideal für feine Qualität in der Arbeit.</p>
-          <p><strong>Training:</strong> Klare Zielsetzung und saubere Kriterien. Lass Power in Bahnen fließen (z. B. Tempounterschiede in exakten Linien, Stangenarbeit mit Muster).</p>
-          <p><strong>Management:</strong> Strukturierter Tagesablauf, regelmäßige Aufgabe – mental wie körperlich.</p>
-        `,
-        'Holz+Wasser': `
-          <p><strong>Mischtyp Holz + Wasser:</strong> Mutig, aber sensibel für Rahmenbedingungen – braucht Führung <em>und</em> Sicherheit.</p>
-          <p><strong>Training:</strong> Erst Sicherheit herstellen (Ort, Person), dann Aufgaben steigern.
-          Klare Ansagen, aber mit „Notausgang“ (Distanz, Pause) – so bleibt Vorwärtsdrang positiv.</p>
-          <p><strong>Management:</strong> Bekannte Routinen, Schutzoptionen, viel Bewegung – Druck raus, Fokus an.</p>
-        `,
-        'Feuer+Erde': `
-          <p><strong>Mischtyp Feuer + Erde:</strong> Verspielt und menschenbezogen, dabei harmoniesuchend.</p>
-          <p><strong>Training:</strong> Kurze Fun-Einheiten, dann ruhige Wiederholung.
-          Positive Stimmung tragen, aber nicht überdrehen lassen – klare Pausen helfen.</p>
-          <p><strong>Management:</strong> Freundliche Umgebung, soziale Bindung, gutes Futtermanagement und geregelte Tagesstruktur.</p>
-        `,
-        'Feuer+Metall': `
-          <p><strong>Mischtyp Feuer + Metall:</strong> Showtalent mit Sinn für Form – es soll gut aussehen und sich gut anfühlen.</p>
-          <p><strong>Training:</strong> Abwechslung ja, aber sauber gerahmt.
-          Präzise Hilfen, klares Timing; wenn’s „zu wild“ wird, mit bekannten Mustern erden.</p>
-          <p><strong>Management:</strong> Strukturiert, aber freundlich; Reizniveau steuerbar halten.</p>
-        `,
-        'Feuer+Wasser': `
-          <p><strong>Mischtyp Feuer + Wasser:</strong> Zwischen Euphorie und Vorsicht – kann schnell kippen.</p>
-          <p><strong>Training:</strong> Erst Sicherheit, dann steigern.
-          Kurze, positive Reize ⇒ Belohnung ⇒ Pause. Frühzeitig Spannungszeichen lesen und rausnehmen.</p>
-          <p><strong>Management:</strong> Überschaubare Umgebung, vertraute Menschen, klare Rituale zum Runterfahren.</p>
-        `,
-        'Erde+Metall': `
-          <p><strong>Mischtyp Erde + Metall:</strong> Verbindlich und ordentlich – verlässliche Qualität im Alltag.</p>
-          <p><strong>Training:</strong> Rituale, klare Schritte, saubere Wiederholungen.
-          Freundliches Miteinander, aber auf Kriterien achten – dann wächst die Präzision.</p>
-          <p><strong>Management:</strong> Geregelter Tagesablauf, Herdenkontakt, ruhige Fütterungssituation.</p>
-        `,
-        'Erde+Wasser': `
-          <p><strong>Mischtyp Erde + Wasser:</strong> Sanft, nähebedürftig, sensibel – ein Herz fürs Team.</p>
-          <p><strong>Training:</strong> Viel Bestätigung, kleine sichere Lernschritte, wohldosierte Reize.
-          Nähe zulassen, aber schrittweise eigenständiger machen.</p>
-          <p><strong>Management:</strong> Vertraute Umgebung, klare Bezugspersonen, Ruhe und Schutzoptionen.</p>
-        `,
-        'Metall+Wasser': `
-          <p><strong>Mischtyp Metall + Wasser:</strong> Kontrolliert und wachsam – braucht transparente Regeln und Sicherheit.</p>
-          <p><strong>Training:</strong> Strukturierte Exposition (kleine Reize, klare Auflösung), langsame Steigerung.
-          Konsistentes Signalbild verhindert Verunsicherung.</p>
-          <p><strong>Management:</strong> Klare, ruhige Abläufe, berechenbare Umwelt, feste Bezugspersonen.</p>
-        `
-      };
-      return { single: singleHTML, mix: mixHTML };
-    })();
-  </script>
+  <template id="profil-Holz">
+    <p><strong>Kurzprofil:</strong> Athletisch, zielstrebig, manchmal stur – ein Pferd mit natürlichem Vorwärtsdrang und Führungswillen.</p>
+    <ul>
+      <li><strong>Stärken:</strong> Mut, Energie, klare Zielorientierung, gute Leistungsbereitschaft.</li>
+      <li><strong>Herausforderungen:</strong> Ungeduld, Druck kann zu Gegendruck werden, Frust bei Langeweile.</li>
+    </ul>
+    <p><strong>Training & Umgang:</strong> Kurze, klare Aufgaben mit sichtbarem Ziel. Abwechslung in der Arbeit (Übergänge, Tempowechsel, Stangen/Cavaletti, kleine Parcours).
+    Lass es Aufgaben „lösen“, statt es auszubremsen. Fehler möglichst <em>in</em> der Aufgabe auflösen (z. B. noch einmal korrekt anreiten), dann großzügig loben.</p>
+    <p><strong>Management:</strong> Viel freie Bewegung, regelmäßige Auslastung, klare Führungsimpulse im Alltag. Pausen bewusst geben, damit der Kopf runterfahren kann.</p>
+    <p class="mb-0"><em>Merksatz:</em> Führung, Aufgabe, Auslauf – dann spielt das Holz-Pferd seine Stärke aus.</p>
+  </template>
+  <template id="profil-Feuer">
+    <p><strong>Kurzprofil:</strong> Kontaktfreudig, emotional, „Show-Talent“ – liebt Menschen und Aufmerksamkeit.</p>
+    <ul>
+      <li><strong>Stärken:</strong> Ausstrahlung, schnelle Motivation, Lernfreude über Spaß.</li>
+      <li><strong>Herausforderungen:</strong> Übererregung, kurze Konzentrationsfenster, kann „drüber“ werden.</li>
+    </ul>
+    <p><strong>Training & Umgang:</strong> Kurze, spielerische Sequenzen mit klarem Anfang/Ende. Viel positives Feedback, ruhige Atem-/Entspannungssignale etablieren.
+    Reize dosieren, klare Pausen einbauen, Aufgaben variieren – lieber 3×5 Minuten als 1×15 Minuten.</p>
+    <p><strong>Management:</strong> Strukturierte, aber freundliche Umgebung. Reizflut begrenzen, soziale Kontakte positiv nutzen, ruhige „Runterfahr-Momente“ schaffen.</p>
+    <p class="mb-0"><em>Merksatz:</em> Freude lenken statt bremsen – dann bleibt das Feuer warm, nicht heiß.</p>
+  </template>
+  <template id="profil-Erde">
+    <p><strong>Kurzprofil:</strong> Gelassen, freundlich, bindungsstark – der verlässliche Teamplayer.</p>
+    <ul>
+      <li><strong>Stärken:</strong> Nervenstärke, Geduld, hohe Kooperationsbereitschaft.</li>
+      <li><strong>Herausforderungen:</strong> Trägheit, Antrieb fehlt manchmal, neigt zum „Kuschelkurs“ – und ggf. zu Pfunden.</li>
+    </ul>
+    <p><strong>Training & Umgang:</strong> Ruhig, klar, wiederholbar. Kleine Ziele Schritt für Schritt. Spaziergänge, Bodenarbeit, gleichmäßige Gymnastik, leichte Stangenarbeit – Motivation gern über Nähe und Futter (dosiert!).</p>
+    <p><strong>Management:</strong> Feste Routinen, Herdenkontakt, gutes Futtermanagement. Langsame Steigerungen werden gut akzeptiert.</p>
+    <p class="mb-0"><em>Merksatz:</em> Harmonie schafft Leistung – in Ruhe wächst die Qualität.</p>
+  </template>
+  <template id="profil-Metall">
+    <p><strong>Kurzprofil:</strong> Ordentlich, korrekt, ritualtreu – liebt klare Regeln und saubere Ausführung.</p>
+    <ul>
+      <li><strong>Stärken:</strong> Präzision, Stabilität, Verlässlichkeit, gutes Gedächtnis.</li>
+      <li><strong>Herausforderungen:</strong> Stress bei Chaos, festhält an Mustern, Spannung bei Unklarheit.</li>
+    </ul>
+    <p><strong>Training & Umgang:</strong> Kleinschrittige Kriterien, konsequentes Signal-Timing, nachvollziehbare Steigerungen. Qualität vor Quantität; häufiger „Reset“ in bekannte Übungen.</p>
+    <p><strong>Management:</strong> Klare Abläufe (Füttern, Raus-Rein, Training), ruhige Umgebung, wenige unvorhersehbare Änderungen.</p>
+    <p class="mb-0"><em>Merksatz:</em> Erst Ordnung, dann Leistung – und Präzision wird zur Stärke.</p>
+  </template>
+  <template id="profil-Wasser">
+    <p><strong>Kurzprofil:</strong> Vorsichtig, feinfühlig, loyal – Sicherheit steht immer an erster Stelle.</p>
+    <ul>
+      <li><strong>Stärken:</strong> Tiefe Bindung möglich, sehr feine Kommunikation, verlässliche Ausdauer in sicherem Rahmen.</li>
+      <li><strong>Herausforderungen:</strong> Ängstlichkeit, Rückzug, Überforderung durch Reizflut.</li>
+    </ul>
+    <p><strong>Training & Umgang:</strong> Sicherheit schaffen (Kontext, Person, Ritual). In kleinen Schritten exponieren, Wahlmöglichkeiten bieten (Distanz, Tempo).
+    Ruhige Stimme, klare Struktur, viel Bestätigung für Mut-Momente.</p>
+    <p><strong>Management:</strong> Vertraute Herde, feste Bezugspersonen, überschaubare Reize. „Safe Spaces“ (Orte/Handlungen) definieren.</p>
+    <p class="mb-0"><em>Merksatz:</em> Sicherheit gebiert Mut – langsam ist hier schnell.</p>
+  </template>
+  <template id="profil-Holz+Feuer">
+    <p><strong>Mischtyp Holz + Feuer:</strong> Leistungsbereit mit Ausstrahlung – Power trifft gute Laune.</p>
+    <p><strong>Training:</strong> Zielgerichtete Aufgaben mit Spaß-Momenten kombinieren (z. B. Übergänge + kurze Spielsequenz).
+    Klare Start/Stop-Signale, damit die Energie gerahmt bleibt. Lieber mehrere kurze Sets.</p>
+    <p><strong>Management:</strong> Ausreichend Bewegung, positive soziale Kontakte, Reize dosieren, weil „zu viel Party“ sonst kippen kann.</p>
+  </template>
+  <template id="profil-Holz+Erde">
+    <p><strong>Mischtyp Holz + Erde:</strong> Tatkraft mit ruhigem Kern – arbeitswillig, dabei ausgeglichen.</p>
+    <p><strong>Training:</strong> Fordernde Aufgaben (Ziele!) wechseln mit Wohlfühl-Phasen (Schrittrunde, Putzen).
+    So bleibt die Motivation hoch, ohne zu verspannen.</p>
+    <p><strong>Management:</strong> Viel Bewegungsangebot, klare Routinen und gutes Futtermanagement – dann kommt Substanz zur Kraft.</p>
+  </template>
+  <template id="profil-Holz+Metall">
+    <p><strong>Mischtyp Holz + Metall:</strong> Antrieb trifft Präzision – ideal für feine Qualität in der Arbeit.</p>
+    <p><strong>Training:</strong> Klare Zielsetzung und saubere Kriterien. Lass Power in Bahnen fließen (z. B. Tempounterschiede in exakten Linien, Stangenarbeit mit Muster).</p>
+    <p><strong>Management:</strong> Strukturierter Tagesablauf, regelmäßige Aufgabe – mental wie körperlich.</p>
+  </template>
+  <template id="profil-Holz+Wasser">
+    <p><strong>Mischtyp Holz + Wasser:</strong> Mutig, aber sensibel für Rahmenbedingungen – braucht Führung <em>und</em> Sicherheit.</p>
+    <p><strong>Training:</strong> Erst Sicherheit herstellen (Ort, Person), dann Aufgaben steigern.
+    Klare Ansagen, aber mit „Notausgang“ (Distanz, Pause) – so bleibt Vorwärtsdrang positiv.</p>
+    <p><strong>Management:</strong> Bekannte Routinen, Schutzoptionen, viel Bewegung – Druck raus, Fokus an.</p>
+  </template>
+  <template id="profil-Feuer+Erde">
+    <p><strong>Mischtyp Feuer + Erde:</strong> Verspielt und menschenbezogen, dabei harmoniesuchend.</p>
+    <p><strong>Training:</strong> Kurze Fun-Einheiten, dann ruhige Wiederholung.
+    Positive Stimmung tragen, aber nicht überdrehen lassen – klare Pausen helfen.</p>
+    <p><strong>Management:</strong> Freundliche Umgebung, soziale Bindung, gutes Futtermanagement und geregelte Tagesstruktur.</p>
+  </template>
+  <template id="profil-Feuer+Metall">
+    <p><strong>Mischtyp Feuer + Metall:</strong> Showtalent mit Sinn für Form – es soll gut aussehen und sich gut anfühlen.</p>
+    <p><strong>Training:</strong> Abwechslung ja, aber sauber gerahmt.
+    Präzise Hilfen, klares Timing; wenn’s „zu wild“ wird, mit bekannten Mustern erden.</p>
+    <p><strong>Management:</strong> Strukturiert, aber freundlich; Reizniveau steuerbar halten.</p>
+  </template>
+  <template id="profil-Feuer+Wasser">
+    <p><strong>Mischtyp Feuer + Wasser:</strong> Zwischen Euphorie und Vorsicht – kann schnell kippen.</p>
+    <p><strong>Training:</strong> Erst Sicherheit, dann steigern.
+    Kurze, positive Reize ⇒ Belohnung ⇒ Pause. Frühzeitig Spannungszeichen lesen und rausnehmen.</p>
+    <p><strong>Management:</strong> Überschaubare Umgebung, vertraute Menschen, klare Rituale zum Runterfahren.</p>
+  </template>
+  <template id="profil-Erde+Metall">
+    <p><strong>Mischtyp Erde + Metall:</strong> Verbindlich und ordentlich – verlässliche Qualität im Alltag.</p>
+    <p><strong>Training:</strong> Rituale, klare Schritte, saubere Wiederholungen.
+    Freundliches Miteinander, aber auf Kriterien achten – dann wächst die Präzision.</p>
+    <p><strong>Management:</strong> Geregelter Tagesablauf, Herdenkontakt, ruhige Fütterungssituation.</p>
+  </template>
+  <template id="profil-Erde+Wasser">
+    <p><strong>Mischtyp Erde + Wasser:</strong> Sanft, nähebedürftig, sensibel – ein Herz fürs Team.</p>
+    <p><strong>Training:</strong> Viel Bestätigung, kleine sichere Lernschritte, wohldosierte Reize.
+    Nähe zulassen, aber schrittweise eigenständiger machen.</p>
+    <p><strong>Management:</strong> Vertraute Umgebung, klare Bezugspersonen, Ruhe und Schutzoptionen.</p>
+  </template>
+  <template id="profil-Metall+Wasser">
+    <p><strong>Mischtyp Metall + Wasser:</strong> Kontrolliert und wachsam – braucht transparente Regeln und Sicherheit.</p>
+    <p><strong>Training:</strong> Strukturierte Exposition (kleine Reize, klare Auflösung), langsame Steigerung.
+    Konsistentes Signalbild verhindert Verunsicherung.</p>
+    <p><strong>Management:</strong> Klare, ruhige Abläufe, berechenbare Umwelt, feste Bezugspersonen.</p>
+  </template>
+  <template id="profil-mix">
+    <p><strong>Vielschichtig</strong> · Dein Pferd zeigt Anteile mehrerer Elemente. Achte darauf, was ihm im Alltag guttut und wann es zu viel wird.</p>
+    <p>Beginne mit einer verlässlichen Routine. Je nach Tagesform kannst du spielerische Übungen, klare Aufgaben oder mehr Abstand und Ruhe einbauen.</p>
+  </template>
   <script src="{{ get_url(path='js/element-quiz.js') }}" defer></script>
 {% endblock extrascripts %}

@@ -1,5 +1,6 @@
 +++
 title = "Einführung in die Naturheilkunde"
+description = "Bewegung, Ernährung und der Umgang mit Stress beim Tier gehören zur Naturheilkunde. Wie lassen sich diese Bereiche im Alltag beobachten?"
 date = 2022-11-22
 [taxonomies]
 categories = ["Naturheilkunde"]
@@ -22,7 +23,7 @@ Lesen Sie hier über die Eckpfeiler der Naturheilkunde!
   <source srcset="https://tierheilpraxis-jessican.de/img/blog/einfuehrung_naturheilkunde_large.webp" type="image/webp" media="(min-width: 768px)">
   <source srcset="https://tierheilpraxis-jessican.de/img/blog/einfuehrung_naturheilkunde_large.jpeg" type="image/jpeg" media="(min-width: 768px)">
 
-  <img width="1280" height="942" src="https://tierheilpraxis-jessican.de/img/blog/einfuehrung_naturheilkunde_large.jpeg" alt="Bild von Hund in Natur, sybomlisch für die Naturheilkunde" style="max-width: 100%; height: auto;" loading="lazy">
+  <img width="1280" height="942" src="https://tierheilpraxis-jessican.de/img/blog/einfuehrung_naturheilkunde_large.jpeg" alt="Hund in der Natur" style="max-width: 100%; height: auto;" loading="lazy">
 </picture>
 
 Tagtäglich sind wir von Wiesen, Bächen, Blumen und Bäumen umgeben. Doch nehmen wir die Vielfalt der Natur und ihre Wirkung auf uns wirklich wahr?
@@ -33,7 +34,7 @@ Wir müssen uns nicht ständig auf unsere Umgebung konzentrieren. Es genügt, da
 
 Symptome sind ein wichtiges Anzeichen dafür, dass der Körper aus dem Gleichgewicht geraten ist. Sie leiten uns an und helfen uns, die eigentliche Ursache der Beschwerden zu ermitteln. Nur wenn wir das Problem an der Wurzel packen, können wir einen Durchbruch erzielen – unabhängig davon, ob die Symptome physisch oder psychisch sind. Entscheidend ist, dass im Körper ein Gleichgewicht herrscht – sowohl seelisch als auch körperlich.
 
-Hier kommt die Naturheilkunde ins Spiel. Sie kann als Ergänzung zur Schulmedizin eingesetzt werden oder sogar völlig unabhängig von ihr. Doch welche Methoden umfasst die Naturheilkunde eigentlich? Hier eine kurze Einführung.
+Naturheilkunde kann die tierärztliche Versorgung ergänzen. Doch welche Methoden umfasst die Naturheilkunde eigentlich? Hier eine kurze Einführung.
 
 Viele Menschen denken sofort an Globuli, Schüssler-Salze und andere kleine Helfer. Diese Verfahren sind durchaus berechtigt und können unterstützend wirken. Der Ansatz sollte jedoch dort liegen, wo Körper und Geist ständig beeinflusst werden: bei Ernährung, Bewegung und emotionalem Ausgleich – sowohl bei uns selbst als auch in unserer Familie mit unseren Tieren.
 
@@ -58,6 +59,8 @@ Also müssen wir einfach nur den Stressfaktor finden und ausschalten, oder? Leic
 In unserem Fall führt jede Bewegung in Richtung Gesundheit. Das ist ein weiterer wichtiger Aspekt, auf den die Naturheilkunde besonderes Augenmerk legt.
 
 Die folgende Tabelle zeigt den Einfluss von körperlicher Bewegung auf viele wichtige Bereiche und Funktionen unseres Körpers:
+
+<div class="table-scroll" role="region" aria-label="Einfluss von Bewegung auf den Körper" tabindex="0">
 
 | Einfluss von Bewegung auf             | Körper in Bewegung      | Bewegungsmangel          |
 |---------------------------------------|-------------------------|--------------------------|
@@ -84,6 +87,10 @@ Die folgende Tabelle zeigt den Einfluss von körperlicher Bewegung auf viele wic
 | Gehirndurchblutung                    | verbessert sich         | verschlechtert sich      |
 | Neubildung von Nervenzellen           | wird gefördert          | wird nicht gefördert     |
 | Psyche                                | antidepressive Wirkung  | keine antidepressive Wirkung |
+
+</div>
+<p class="table-scroll-hint">Sie können die Tabelle seitlich verschieben.</p>
+
 <a href="https://www.gesundheit.gv.at/leben/bewegung/koerper/nutzen-vorteile.html" title="Quelle">(Quelle)</a>
 
 > "Der Weg zur Gesundheit führt durch die Küche." - Sebastian Kneipp
@@ -96,7 +103,10 @@ Eine gezielte, gesundheitsfördernde Ernährung hat viele verschiedene, teils in
 
 ## Weitere Methoden der Behandlung
 
-Zusätzlich zu diesen drei Säulen können weitere Methoden aus der Naturheilkunde, Komplementärmedizin, Alternativmedizin oder auch der Schulmedizin angewendet werden, wie beispielsweise:
+Welche ergänzenden Verfahren ich für ein Tier erwäge, bespreche ich [nach der Untersuchung vor Ort](../../../behandlung/vorgehen/#behandlungskonzept). In meiner Praxis steht die Traditionelle Chinesische Veterinärmedizin (TCVM) im Mittelpunkt. Erst nach einem persönlichen Besuch entscheide ich mit Ihnen, ob Bioresonanz das individuelle Behandlungskonzept für Ihr Tier ergänzen kann.
+
+Zur Orientierung finden Sie hier einige Beispiele aus der Naturheilkunde, der Komplementärmedizin und der tierärztlichen Versorgung.
+
 - Phytotherapie
 - Aromatherapie
 - Homöopathie
@@ -109,6 +119,6 @@ Zusätzlich zu diesen drei Säulen können weitere Methoden aus der Naturheilkun
 - Osteopathie
 - Heilfasten
 - Bioresonanztherapie
-- Diagnostische und therapeutischen Maßnahmen der Schulmedizin
+- Diagnostische und therapeutische Maßnahmen der Schulmedizin
 
 *Zytokine sind Botenstoffe, die bei einer Reaktion des Immunsystems gebildet werden. Durch Zytokine können bestimmte Abwehrzellen aktiviert werden. Zytokine haben Effekte auf Entzündungsprozesse, Bakterienvermehrung und die Entstehung von Krebs. <a href="https://www.gesundheit.gv.at/lexikon/Z/lexikon-zytokine.html" title="Quelle">(Quelle)</a>

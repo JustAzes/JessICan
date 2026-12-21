@@ -1,0 +1,192 @@
+// Gemeinsame Gestaltung für die Praxisinformationen und die Startseite.
+$pine: #173c35;
+$leaf: #235d51;
+$sage: #eff5f0;
+
+.praxis-kicker {
+  @include sans-serif-font;
+  color: $leaf;
+  font-size: .79rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin: 0 0 .85rem;
+}
+
+.praxis-aufnahme {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid #679280;
+  background: $sage;
+  color: $pine;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+header.masthead.masthead--praxis {
+  background-color: $pine;
+
+  .overlay {
+    opacity: 1;
+    background: linear-gradient(rgba(15, 41, 33, .71), rgba(15, 41, 33, .54));
+  }
+
+  .page-heading, .post-heading {
+    position: relative;
+    padding: clamp(8.5rem, 11vw, 11rem) 0 clamp(4.5rem, 7vw, 7rem);
+  }
+
+  .page-heading h1 {
+    @include serif-font;
+    font-weight: 400;
+    font-size: clamp(2.1rem, 7vw, 4.5rem);
+    text-wrap: balance;
+  }
+
+  .page-heading .subheading {
+    font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+    line-height: 1.45;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+}
+
+.praxis-hero {
+  // Das Originalmotiv bleibt mit beiden Tieren und dem Tuschekreis im Bild.
+  background: linear-gradient(to bottom, rgba(10, 26, 19, .48), transparent 38%),
+              radial-gradient(ellipse at center, rgba(14, 30, 21, .5), transparent 64%),
+              #405146 url('/img/home-bg_large.jpeg') center 53% / cover no-repeat;
+  background-image: linear-gradient(to bottom, rgba(10, 26, 19, .48), transparent 38%),
+                    radial-gradient(ellipse at center, rgba(14, 30, 21, .5), transparent 64%),
+                    image-set(url('/img/home-bg_large.webp') type('image/webp'), url('/img/home-bg_large.jpeg') type('image/jpeg'));
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(24rem, 39vw, 39rem);
+  padding: 5rem 1rem 2rem;
+  text-shadow: 0 2px 12px rgba(0,0,0,.4);
+
+  h1 {
+    @include serif-font;
+    font-size: clamp(1.75rem, 3.2vw, 3.3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0;
+
+    span {
+      display: block;
+      font-size: clamp(3.75rem, 7.6vw, 7.8rem);
+      letter-spacing: -.04em;
+    }
+  }
+
+  .praxis-motto {
+    font-size: clamp(1.1rem, 1.7vw, 1.55rem);
+    font-style: italic;
+    margin-top: .75rem;
+  }
+
+  @media (max-width: 991px) {
+    margin-top: 4rem;
+    min-height: 51vw;
+    padding: 2rem 0;
+  }
+
+  @media (max-width: 620px) {
+    min-height: 72vw;
+    h1 { font-size: 4.8vw; }
+    h1 span { font-size: 10vw; }
+    .praxis-motto { margin-top: .4rem; font-size: 3.95vw; }
+  }
+}
+
+.praxis-home, .besuch {
+  font-size: clamp(1.06rem, 1.45vw, 1.19rem);
+  color: #253933;
+
+  h2 {
+    @include serif-font;
+    color: $pine;
+    font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+    line-height: 1.18;
+    letter-spacing: -.025em;
+    font-weight: 400;
+    text-wrap: balance;
+    margin: 0 0 1.25rem;
+  }
+
+  p:not(.praxis-kicker, .praxis-aufnahme) { margin: 0 0 1rem; line-height: 1.7; }
+  p:last-child { margin-bottom: 0; }
+}
+
+.praxis-intro, .praxis-region > div {
+  max-width: 71rem;
+  margin: auto;
+  padding: clamp(2.5rem, 5vw, 5rem) 1.5rem;
+}
+
+.praxis-intro {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+  }
+
+  &.praxis-tcvm {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  }
+
+  @media (max-width: 800px) {
+    &, &.praxis-tcvm { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    picture { order: 2; }
+    img { aspect-ratio: 4/3; object-fit: cover; object-position: center 30%; }
+  }
+
+  @media (max-width: 560px) {
+    h2 br { display: none; }
+  }
+}
+
+.praxis-region {
+  background: $sage;
+  text-align: center;
+
+  > div { max-width: 54rem; }
+  .praxis-aufnahme { margin-top: 1.75rem; background: white; }
+}
+
+.praxis-actions, .praxis-links {
+  @include sans-serif-font;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  margin-top: 1.75rem;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.praxis-link, .praxis-links a {
+  color: $primary;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  &:hover { text-decoration-thickness: 2px; color: $pine; }
+}
+
+.praxis-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

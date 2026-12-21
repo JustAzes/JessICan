@@ -73,32 +73,6 @@
     }, { passive: true });
   }
 
-  /* --- Schwebende Beschriftungen im Kontaktformular ---------------------- */
-
-  function initFloatingLabels() {
-    var groups = document.querySelectorAll('.floating-label-form-group');
-    if (!groups.length) { return; }
-
-    Array.prototype.forEach.call(groups, function (group) {
-      var field = group.querySelector('input, textarea, select');
-      if (!field) { return; }
-
-      function sync() {
-        group.classList.toggle('floating-label-form-group-with-value', !!field.value);
-      }
-
-      field.addEventListener('input', sync);
-      field.addEventListener('change', sync);
-      field.addEventListener('focus', function () {
-        group.classList.add('floating-label-form-group-with-focus');
-      });
-      field.addEventListener('blur', function () {
-        group.classList.remove('floating-label-form-group-with-focus');
-      });
-      sync();
-    });
-  }
-
   /* --- Jahreszahl in der Fußzeile ---------------------------------------- */
 
   function initCurrentYear() {
@@ -109,7 +83,6 @@
   function init() {
     initNavToggle();
     initNavScroll();
-    initFloatingLabels();
     initCurrentYear();
   }
 

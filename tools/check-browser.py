@@ -5,7 +5,7 @@ Usage: python3 tools/check-browser.py BUILD_DIR [--chromium /usr/bin/chromium]
 Requires Playwright and Chromium. Every request is fulfilled from BUILD_DIR or
 blocked by default. --live instead fetches production response bytes through
 the inherited proxy and CA trust. External requests and non-GET methods are
-always blocked, and the contact form is never submitted.
+always blocked. Offline only, a local test double handles contact requests.
 """
 
 from __future__ import annotations
@@ -144,20 +144,36 @@ def check(root: Path, executable: str, live: bool = False,
             toggler.click()
             require(toggler.get_attribute("aria-expanded") == "true", "Menu did not open")
             require(menu.is_visible(), "Opened menu links are hidden")
-            require(menu.locator("a").count() == 7, "Navigation links changed")
+            require(menu.locator("a").count() == 6 and
+                    menu.locator('a[href$="/behandlung/vorgehen/"]').count() == 1 and
+                    not menu.locator('a[href*="behandlungsmethoden"]').count(),
+                    "Navigation should point to the combined treatment and cost page")
             overflow("opened mobile menu")
             toggler.click()
             require(toggler.get_attribute("aria-expanded") == "false", "Menu did not close")
             require(not menu.is_visible(), "Closed menu remains visible")
             toggler.click()
             page.set_viewport_size({"width": 1440, "height": 1000})
-            page.wait_for_function("document.querySelector('.navbar-toggler').getAttribute('aria-expanded') === 'false'")
+            page.locator('.navbar-toggler[aria-expanded="false"]').wait_for(state="attached")
             require(not toggler.is_visible(), "Desktop menu button remains visible")
             require(menu.is_visible(), "Desktop navigation is hidden")
             overflow("desktop homepage")
             page.set_viewport_size({"width": 390, "height": 844})
             require(not menu.is_visible(), "Menu reopened after resizing to mobile")
             print("PASS mobile menu, desktop navigation and resize state", flush=True)
+
+            load("/behandlung/behandlungsmethoden/")
+            page.wait_for_url(ORIGIN + "/behandlung/vorgehen/")
+            overflow("treatment and costs")
+            require(page.locator("h1").inner_text() == "Ablauf" and
+                    page.locator("#behandlungskonzept h2").inner_text() == "Individuelles Behandlungskonzept",
+                    "Unexpected visit page headings")
+            require("bioresonanz" not in page.locator("#fragen").text_content().casefold(),
+                    "Removed Bioresonanz FAQ has reappeared")
+            require(page.locator("#behandlungskonzept").is_visible() and
+                    page.locator("#kosten").is_visible(), "Missing plan or cost information")
+            page.locator('#fragen summary').first.click()
+            require(page.locator('#fragen details[open]').count() == 1, "FAQ did not open")
 
             params = {"betreff": "Akupressur-Test", "nachricht": "Browserprüfung ohne Versand."}
             load("/contact/?" + urlencode(params))
@@ -180,6 +196,8 @@ def check(root: Path, executable: str, live: bool = False,
                     "Malformed email incorrectly validates")
             page.locator("#email").fill("test@example.invalid")
             privacy = page.get_by_role("checkbox", name="Formspree")
+            require("Gmail" in page.locator('label[for="privacy-notice-read"]').inner_text(),
+                    "Privacy acknowledgement is missing the email recipient")
             require(privacy.is_visible() and not privacy.is_checked(),
                     "Privacy acknowledgement must start visible and unchecked")
             require(privacy.evaluate("field => field.required && field.validity.valueMissing"),
@@ -200,9 +218,40 @@ def check(root: Path, executable: str, live: bool = False,
             page.locator('label[for="privacy-notice-read"]').click(position={"x": 10, "y": 10})
             require(not privacy.is_checked() and not form.evaluate("form => form.checkValidity()"),
                     "Visible label could not revoke acknowledgement")
-            require(page.locator('#name').evaluate(
-                "field => field.closest('.floating-label-form-group').classList.contains('floating-label-form-group-with-value')"),
-                    "Contact floating label did not react to input")
+            require(page.locator('label[for="name"]').is_visible(),
+                    "Contact label disappeared after input")
+
+            if not live:
+                # The wildcard route still blocks any unexpected network traffic.
+                # Exercise success and failure locally, even if the CI host is online.
+                attempts = []
+
+                def simulate(route):
+                    req = route.request
+                    attempts.append((req.method, req.all_headers(), req.post_data or ""))
+                    accepted = len(attempts) == 2
+                    route.fulfill(status=200 if accepted else 429, json={"ok": accepted}, headers={
+                        "Access-Control-Allow-Origin": "*",
+                        "Set-Cookie": "ignored=1; SameSite=None; Secure",
+                    })
+
+                page.route("https://formspree.io/f/mnqylged", simulate)
+                privacy.check()
+                page.locator("#sendMessageButton").click()
+                page.get_by_text("nicht bestätigt").wait_for()
+                require(page.locator("#message").input_value() == params["nachricht"]
+                        and privacy.is_checked(), "Failed submission lost the message")
+                page.locator("#sendMessageButton").click()
+                page.get_by_text("Vielen Dank").wait_for()
+                require(not privacy.is_checked() and not page.locator("#message").input_value(),
+                        "Successful submission did not clear the form")
+                require(len(attempts) == 2 and all(
+                    method == "POST" and "cookie" not in headers and "referer" not in headers
+                    and "privacy-notice-read" not in data and "test@example.invalid" in data
+                    for method, headers, data in attempts), "Unexpected contact payload")
+                require(not context.cookies(), "Form response stored cookies")
+                page.unroute("https://formspree.io/f/mnqylged", simulate)
+
             page.get_by_role("link", name="Datenschutzerklärung", exact=True).click()
             page.wait_for_load_state("networkidle")
             require(page.url == ORIGIN + "/impressum/#kontaktformular-datenschutz"
@@ -223,26 +272,17 @@ def check(root: Path, executable: str, live: bool = False,
                 response = no_js_page.goto(ORIGIN + "/contact/", wait_until="networkidle")
                 require(response is not None and response.status == 200,
                         "Contact form without JavaScript failed to load")
-                no_js_page.locator("#name").fill("Umgebungstest")
-                no_js_page.locator("#email").fill("test@example.invalid")
-                no_js_page.locator("#message").fill("Browserprüfung ohne Versand.")
-                no_js_form = no_js_page.locator('form[name="contact"]')
-                require(not no_js_form.evaluate("form => form.checkValidity()"),
-                        "Missing acknowledgement must prevent validation without JavaScript")
-                # Keyboard actions also work when page JavaScript (including the
-                # animation frames used by click stability checks) is disabled.
-                no_js_page.locator("#sendMessageButton").focus()
-                no_js_page.keyboard.press("Enter")
-                require(no_js_page.locator("#privacy-notice-read").evaluate(
-                    "field => document.activeElement === field"),
-                        "Native acknowledgement must block attempted submission without JavaScript")
-                no_js_page.locator("#privacy-notice-read").press("Space")
-                require(no_js_form.evaluate("form => form.checkValidity()"),
-                        "Acknowledged contact form must validate without JavaScript")
+                require(no_js_page.locator('form[name="contact"]').is_hidden() and
+                        no_js_page.locator("#sendMessageButton").is_disabled(),
+                        "No-JS contact must not navigate to the form provider")
+                for selector in ('#contact-fallback', 'a[href="tel:+4915143353735"]',
+                                 'a[href="mailto:tierheilpraxis-jessican@gmx.de"]'):
+                    require(no_js_page.locator(selector).first.is_visible(),
+                            f"Missing fallback contact method: {selector}")
                 require(not blocked, "Contact form without JavaScript sent a network request")
             finally:
                 no_js_context.close()
-            print("PASS native privacy validation with JavaScript disabled; no POST sent", flush=True)
+            print("PASS direct contact options without JavaScript; no POST sent", flush=True)
 
             for path, total in (("/quiz/", 19), ("/quiz/hund/", 20)):
                 load(path)
@@ -275,6 +315,9 @@ def check(root: Path, executable: str, live: bool = False,
                 overflow(f"{path} result")
                 print(f"PASS {path}: {total} visible answers, progress and Holz result with loaded image", flush=True)
 
+            require(not context.cookies(), "Unexpected cookies")
+            require(page.evaluate("localStorage.length + sessionStorage.length") == 0,
+                    "Unexpected browser storage")
             require(not errors, f"JavaScript errors: {errors}")
             require(not missing, f"Missing same-origin assets: {sorted(missing)}")
             require(not blocked, f"Unexpected external or non-GET requests blocked: {sorted(blocked)}")

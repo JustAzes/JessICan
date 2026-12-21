@@ -1,0 +1,61 @@
+header.masthead.legal-heading {
+  background-color: $primary;
+
+  .overlay {
+    opacity: .48;
+  }
+
+  .page-heading {
+    position: relative;
+    padding: 9rem 0 5rem;
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.75rem);
+      text-wrap: balance;
+    }
+  }
+}
+
+.legal-content {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  font-size: 1.125rem;
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.25rem;
+    @include sans-serif-font;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  a {
+    color: $primary;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+    overflow-wrap: anywhere;
+  }
+
+  h2, h3 {
+    scroll-margin-top: 5rem;
+    text-wrap: balance;
+  }
+
+  h2 {
+    margin: 2.5rem 0 1.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid $gray-300;
+  }
+
+  h3 {
+    font-size: 1.35rem;
+    margin-top: 2rem;
+  }
+
+  p, li {
+    line-height: 1.65;
+    margin: .875rem 0;
+  }
+}

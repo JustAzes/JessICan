@@ -1,5 +1,6 @@
 +++
 title = "Weihrauch: Natürliche Linderung für Schmerzen"
+description = "Was steckt im Harz des Weihrauchbaums? Ich stelle Inhaltsstoffe, traditionelle Anwendungen und mögliche Nebenwirkungen von Weihrauch vor."
 date = 2023-02-03
 [taxonomies]
 categories = ["Naturheilkunde", "Therapieformen"]

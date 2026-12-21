@@ -1,5 +1,6 @@
 +++
 title = "Tierheilkunde im Licht der Lasertherapie: Schmerzfrei, schonend & effektiv!"
+description = "Wie unterscheiden sich Laserakupunktur und Lasertherapie? Ein Überblick über Hintergründe und ergänzende Anwendungen bei Hunden und Pferden."
 date = 2023-05-24
 draft = false
 [taxonomies]
@@ -75,7 +76,7 @@ Vor allem krankhaft verändertes Gewebe profitiert hiervon. Zur Regeneration bra
 
 Der Energieschub in den Nervenzellen sorgt auch für eine Hyperpolarisation, also einer Abblockung von Reizen. Somit ist gleichzeitig eine Schmerzreduktion möglich.
 
-<a href="https://amzn.to/3VzTguk" title="Kontrollierte Laser-Akupunktur für Hunde und Pferde, Uwe Petermann">Quelle: Kontrollierte Laser-Akupunktur für Hunde und Pferde, Uwe Petermann* </a>
+<a rel="sponsored nofollow noopener noreferrer" href="https://amzn.to/3VzTguk" title="Kontrollierte Laser-Akupunktur für Hunde und Pferde, Uwe Petermann">Quelle: Kontrollierte Laser-Akupunktur für Hunde und Pferde, Uwe Petermann* </a>
 
 
 <div class="container marketing">

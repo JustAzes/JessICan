@@ -1,232 +1,75 @@
 {% extends "template.html" %}
-{% block title %}Tierheilpraktiker für Hund &amp; Pferd in Radeberg, Pulsnitz &amp; Dresden | Tierheilpraxis JessICan{% endblock title %}
+{% block title %}Tierheilpraxis JessICan | TCVM für Hund und Pferd in Lichtenberg{% endblock title %}
 {% block description %}
-    <meta name="description" content="Mobile Tierheilpraxis für Hund &amp; Pferd: Naturheilkunde, Akupunktur und Ernährungsberatung als Hausbesuch in Radeberg, Pulsnitz, Dresden, Kamenz, Bautzen und Umgebung.">
-    <link rel="preload" href="{{ get_url(path="/img/home-bg_large.webp") }}" as="image" type="image/webp" fetchpriority="high">
+  <meta name="description" content="Tierheilpraktikerin Jessica Gebler in Lichtenberg bei Pulsnitz. TCVM für Hund und Pferd bei Haus- und Stallbesuchen im Umkreis von {{ config.extra.radius_km }} km, auch in Radeberg.">
+  <link rel="preload" href="{{ get_url(path='img/home-bg_large.webp') }}" as="image" type="image/webp" fetchpriority="high">
 {% endblock description %}
+
+{% block headextras %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ config.title | json_encode | safe }},
+  "url": "{{ get_url(path='/', trailing_slash=true) | safe }}",
+  "publisher": {"@id": "{{ get_url(path='/', trailing_slash=true) | safe }}#praxis"},
+  "inLanguage": "de-DE"
+}
+</script>
+{% endblock headextras %}
+
 {% block header %}
-<!-- Page Header -->
-<header class="masthead" style="background-image: url('{{ get_url(path="/img/home-bg_large.jpeg") }}'); background-image: image-set(url('{{ get_url(path="/img/home-bg_large.webp") }}') type('image/webp'), url('{{ get_url(path="/img/home-bg_large.jpeg") }}') type('image/jpeg'))">
-  <div class="overlay">
-  </div>
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-10 col-md-10 mx-auto">
-        <div class="site-heading">
-          <h1>{{config.title}}</h1>
-          <span class="subheading">natürlich gesund!</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<header class="praxis-hero">
+  <h1>Tierheilpraxis <span>JessICan</span></h1>
+  <span class="praxis-motto">natürlich gesund!</span>
 </header>
 {% endblock header %}
-{% block content %}
-<!-- Modal 
-<div class="modal fade show" id="sommerAktionModal" tabindex="-1" role="dialog" aria-labelledby="sommerAktionModalLabel" style="display: block;">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h4 class="modal-title" id="sommerAktionModalLabel">Exklusive Sommeraktion nur für Tierliebhaber!</h4>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-      </button>      
-      </div>
-      <div class="modal-body">
-        <picture>
-          <source media="(max-width: 319px)" srcset="/img/modal_sommer_320.avif 304w" type="image/avif" sizes="95vw">
-          <source media="(max-width: 319px)" srcset="/img/modal_sommer_320.webp 304w" type="image/webp" sizes="95vw">
-          <source media="(max-width: 319px)" srcset="/img/modal_sommer_320.jpeg 304w" type="image/jpeg" sizes="95vw">
-          <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/modal_sommer_640.avif 608w" type="image/avif" sizes="95vw">
-          <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/modal_sommer_640.webp 608w" type="image/webp" sizes="95vw">
-          <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/modal_sommer_640.jpeg 608w" type="image/jpeg" sizes="95vw">
-          <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/modal_sommer_768.avif 729w" type="image/avif" sizes="95vw">
-          <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/modal_sommer_768.webp 729w" type="image/webp" sizes="95vw">
-          <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/modal_sommer_768.jpeg 729w" type="image/jpeg" sizes="95vw">
-          <source media="(min-width: 768px)" srcset="/img/modal_sommer_1024.avif 972w" type="image/avif" sizes="95vw">
-          <source media="(min-width: 768px)" srcset="/img/modal_sommer_1024.webp 972w" type="image/webp" sizes="95vw">
-          <source media="(min-width: 768px)" srcset="/img/modal_sommer_1024.jpeg 972w" type="image/jpeg" sizes="95vw">
-          <img src="/img/modal_sommer_1024.jpeg" alt="Sommeraktion bei Tierheilpraxis JessICan" title="Sommeraktion bei Tierheilpraxis JessICan" sizes="95vw" style="max-width: 100%">
-      </picture>
 
-      Erleben Sie diesen Sommer etwas ganz Besonderes! Als Dankeschön an alle engagierten Tierbesitzer biete ich einen exklusiven Rabatt von 10% auf alle Behandlungen bis zum 30.09.2023 an.
+{% block content %}
+<div class="praxis-home">
+  <section class="praxis-intro">
+    <div>
+      <p class="praxis-kicker">Lichtenberg bei Pulsnitz</p>
+      <h2>Bei Ihrem Hund zu Hause,<br> bei Ihrem Pferd im Stall</h2>
+      <p>Ich bin Jessica Gebler, mobile Tierheilpraktikerin für Hund und Pferd. Am liebsten lerne ich Ihr Tier dort kennen, wo es sich wohlfühlt. So sehe ich zum Beispiel, wie es sich nach dem Aufstehen bewegt oder wie es frisst.</p>
+      <p>Mein Schwerpunkt ist die <strong>Traditionelle Chinesische Veterinärmedizin (TCVM)</strong>. Aus Ihren Beobachtungen und meiner Untersuchung vor Ort entsteht ein individuelles Behandlungskonzept.</p>
+      <div class="praxis-actions">
+        <a class="btn btn-primary" href="{{ get_url(path='@/pages/vorgehen.md') }}">Ablauf</a>
+        <a class="praxis-link" href="{{ get_url(path='@/pages/about.md') }}">Über mich</a>
       </div>
     </div>
-  </div>
-</div>
--->
-<!-- Main Content -->
-<div class="container">
-  <div class="row">
-    <div class="col-md-12 text-center">
-      <section class="p-4 rounded">
-        <h2>Ihr mobiler Tierheilpraktiker für Pferd und Hund in Radeberg, Pulsnitz, Dresden und Umgebung</h2>
-        <p >
-          Hallo, mein Name ist Jessica und ich bin eine leidenschaftlicher <strong>Tierheilpraktiker</strong> für <em>Hund</em> und <em>Pferd</em>. Mit meinem ganzheitlichen Ansatz unterstütze ich Sie dabei, gemeinsam mit Ihren Tieren gesundheitliche Herausforderungen zu bewältigen und ein harmonisches Zusammenleben zu fördern. Ich biete individuelle Behandlungskonzepte, die auf die Bedürfnisse jedes einzelnen Tieres abgestimmt sind. Entdecken Sie die Möglichkeiten einer natürlichen und ganzheitlichen Tierheilkunde für Ihre vierbeinigen Freunde. Profitieren Sie von meiner umfassenden Fachkenntnis in der Tierheilkunde.
-        </p>
-        <p>
-          Meine Praxis hat ihren Sitz in <strong>Lichtenberg bei Pulsnitz</strong>. Ich arbeite mobil und komme zu Ihnen nach Hause oder in den Stall – regelmäßig in <strong>Radeberg</strong>, <strong>Pulsnitz</strong>, Großröhrsdorf, Arnsdorf, Ottendorf-Okrilla, Königsbrück, Wachau und Radeburg, ebenso in <strong>Dresden</strong>, <strong>Kamenz</strong>, <strong>Bautzen</strong> und Bischofswerda. Wohnen Sie weiter weg? Sprechen Sie mich an, vieles lässt sich auch als Ferntherapie begleiten.
-        </p>
-        <div class="mt-3">
-          <a href="about/" class="btn btn-primary mb-5" title="Über mich ">
-            Mehr über mich
-          </a>
-        </div>
-      </section>
+    <picture>
+      <source srcset="/img/manuelle_320.avif 320w, /img/manuelle_640.avif 640w, /img/manuelle_768.avif 768w" sizes="(max-width: 800px) 90vw, (max-width: 1200px) 37vw, 430px" type="image/avif">
+      <source srcset="/img/manuelle_320.webp 320w, /img/manuelle_640.webp 640w, /img/manuelle_768.webp 768w" sizes="(max-width: 800px) 90vw, (max-width: 1200px) 37vw, 430px" type="image/webp">
+      <img src="/img/manuelle_640.jpeg" width="640" height="640" alt="Jessica Gebler untersucht das Vorderbein eines Pferdes auf dem Reitplatz" decoding="async" loading="lazy">
+    </picture>
+  </section>
+
+  <section class="praxis-region">
+    <div>
+      <p class="praxis-kicker">Haus- und Stallbesuche</p>
+      <h2>Rund um Pulsnitz und Radeberg</h2>
+      {% include "partials/einsatzgebiet.html" %}
+      {% include "partials/aufnahme.html" %}
     </div>
-  </div>
-  <div class="row">  
-    <div class="col-md-12 mx-auto">
-      <section id="gallery">
-        <div class="row">
-          <div class="col-12 text-center">
-            <h2>Meine Leistungen für die Gesundheit Ihres Hundes und Pferdes</h2>
-<p>Entdecken Sie mein vielfältiges Angebot an natürlichen Therapien und Behandlungsmethoden, um das Wohlbefinden Ihres Tieres zu fördern.</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-lg-4 mb-4">
-            <div class="card h-100">
-              <picture>
-                <source media="(max-width: 319px)" srcset="/img/manuelle_320.avif 320w" type="image/avif" sizes="95vw">
-                <source media="(max-width: 319px)" srcset="/img/manuelle_320.webp 320w" type="image/webp" sizes="95vw">
-                <source media="(max-width: 319px)" srcset="/img/manuelle_320.jpeg 320w" type="image/jpeg" sizes="95vw">
-                <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/manuelle_640.avif 640w" type="image/avif" sizes="95vw">
-                <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/manuelle_640.webp 640w" type="image/webp" sizes="95vw">
-                <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/manuelle_640.jpeg 640w" type="image/jpeg" sizes="95vw">
-                <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/manuelle_640.avif 640w" type="image/avif" sizes="95vw">
-                <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/manuelle_768.webp 768w" type="image/webp" sizes="95vw">
-                <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/manuelle_768.jpeg 768w" type="image/jpeg" sizes="95vw">
-                <source media="(min-width: 768px) and (max-width: 1023px)" srcset="/img/manuelle_768.avif 768w" type="image/avif" sizes="95vw">
-                <source media="(min-width: 768px) and (max-width: 1023px)" srcset="/img/manuelle_768.webp 768w" type="image/webp" sizes="95vw">
-                <source media="(min-width: 768px) and (max-width: 1023px)" srcset="/img/manuelle_768.jpeg 768w" type="image/jpeg" sizes="95vw">
-                <source media="(min-width: 1024px) and (max-width: 1365px)" srcset="/img/manuelle_768.avif 768w" type="image/avif" sizes="17vw">
-                <source media="(min-width: 1024px) and (max-width: 1365px)" srcset="/img/manuelle_768.webp 768w" type="image/webp" sizes="17vw">
-                <source media="(min-width: 1024px) and (max-width: 1365px)" srcset="/img/manuelle_768.jpeg 768w" type="image/jpeg" sizes="17vw">
-                <source media="(min-width: 1366px) and (max-width: 1599px)" srcset="/img/manuelle_768.avif 768w" type="image/avif" sizes="17vw">
-                <source media="(min-width: 1366px) and (max-width: 1599px)" srcset="/img/manuelle_768.webp 768w" type="image/webp" sizes="17vw">
-                <source media="(min-width: 1366px) and (max-width: 1599px)" srcset="/img/manuelle_768.jpeg 768w" type="image/jpeg" sizes="17vw">
-                <source media="(min-width: 1600px)" srcset="/img/manuelle_768.avif 768w" type="image/avif" sizes="17vw">
-                <source media="(min-width: 1600px)" srcset="/img/manuelle_768.webp 768w" type="image/webp" sizes="17vw">
-                <source media="(min-width: 1600px)" srcset="/img/manuelle_768.jpeg 768w" type="image/jpeg" sizes="17vw">
-                <img src="/img/manuelle_1920.jpeg" alt="Manuelle Therapie für Hund und Pferd Region Dresden" title="Manuelle Therapie für Hund und Pferd Region Dresden" loading="lazy" sizes="100vw" class="card-img-top" style="aspect-ratio: 1/1; object-fit: cover;">
-               </picture>           
-              <div class="card-body">
-                <h3 class="card-title">Körpertherapie</h3>
-                <p class="card-text">
-                  Erfahren Sie die wohltuende Wirkung gezielter Handgriffe, die Verspannungen lösen und die Beweglichkeit Ihres <strong>Hundes</strong> oder <strong>Pferdes</strong> fördern. Die <strong>manuelle Therapie</strong> hilft Ihrem Tier, Schmerzen zu lindern, die Gelenkfunktion zu verbessern und die Muskulatur zu entspannen, um eine optimale Leistung und Lebensqualität zu erreichen.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 mb-4">
-            <div class="card h-100">
-              <picture>
-                <source media="(max-width: 319px)" srcset="/img/naturheilkunde_320.avif 304w" type="image/avif" sizes="95vw">
-                <source media="(max-width: 319px)" srcset="/img/naturheilkunde_320.webp 304w" type="image/webp" sizes="95vw">
-                <source media="(max-width: 319px)" srcset="/img/naturheilkunde_320.jpeg 304w" type="image/jpeg" sizes="95vw">
-                <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/naturheilkunde_640.avif 608w" type="image/avif" sizes="95vw">
-                <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/naturheilkunde_640.webp 608w" type="image/webp" sizes="95vw">
-                <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/naturheilkunde_640.jpeg 608w" type="image/jpeg" sizes="95vw">
-                <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/naturheilkunde_768.avif 729w" type="image/avif" sizes="95vw">
-                <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/naturheilkunde_768.webp 729w" type="image/webp" sizes="95vw">
-                <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/naturheilkunde_768.jpeg 729w" type="image/jpeg" sizes="95vw">
-                <source media="(min-width: 768px)" srcset="/img/naturheilkunde_1024.avif 972w" type="image/avif" sizes="17vw">
-                <source media="(min-width: 768px)" srcset="/img/naturheilkunde_1024.webp 972w" type="image/webp" sizes="17vw">
-                <source media="(min-width: 768px)" srcset="/img/naturheilkunde_1024.jpeg 972w" type="image/jpeg" sizes="17vw">
-                <img src="/img/naturheilkunde_1024.jpeg" alt="Naturheilkunde in Dresden, Radeberg, Pulsnitz und Umgebung" title="Naturheilkunde in Dresden, Radeberg, Pulsnitz und Umgebung" loading="lazy" sizes="95vw"  class="card-img-top" style="aspect-ratio: 1/1; object-fit: cover;">
-            </picture>
-            <div class="card-body">
-              <h3 class="card-title">Naturheilkunde</h3>
-              <p class="card-text">
-                Entdecken Sie die Kraft der Heilung durch natürliche Therapieansätze, die Körper und Geist Ihres <strong>Hundes</strong> oder <strong>Pferdes</strong> in Einklang bringen. Ich biete individuell angepasste <strong>Ernährungsberatung</strong> und <strong>Pflanzenheilkunde</strong>, um die Gesundheit Ihres Tieres ganzheitlich zu unterstützen und das Wohlbefinden nachhaltig zu fördern.
-              </p>
-            </div>
-          </div>
-          </div> 
-          <div class="col-lg-4 mb-4">
-            <div class="card h-100">
-              <picture>
-                <source media="(max-width: 319px)" srcset="/img/akupunktur_tmb_320.avif 320w" type="image/avif" sizes="95vw">
-                <source media="(max-width: 319px)" srcset="/img/akupunktur_tmb_320.webp 320w" type="image/webp" sizes="95vw">
-                <source media="(max-width: 319px)" srcset="/img/akupunktur_tmb_320.jpeg 320w" type="image/jpeg" sizes="95vw">
-                <source media="(min-width: 320px) and (max-width: 574px)" srcset="/img/akupunktur_tmb_640.avif 640w" type="image/avif" sizes="95vw">
-                <source media="(min-width: 320px) and (max-width: 574px)" srcset="/img/akupunktur_tmb_640.webp 640w" type="image/webp" sizes="95vw">
-                <source media="(min-width: 320px) and (max-width: 574px)" srcset="/img/akupunktur_tmb_640.jpeg 640w" type="image/jpeg" sizes="95vw">
-                <source media="(min-width: 575px) and (max-width: 767px)" srcset="/img/akupunktur_tmb_768.avif 768w" type="image/avif" sizes="95vw">
-                <source media="(min-width: 575px) and (max-width: 767px)" srcset="/img/akupunktur_tmb_768.webp 768w" type="image/webp" sizes="95vw">
-                <source media="(min-width: 575px) and (max-width: 767px)" srcset="/img/akupunktur_tmb_768.jpeg 768w" type="image/jpeg" sizes="95vw">
-                
-                <source media="(min-width: 768px) and (max-width: 991px)" srcset="/img/akupunktur_tmb_320.avif 320w" type="image/avif" sizes="17vw">
-                <source media="(min-width: 768px) and (max-width: 991px)" srcset="/img/akupunktur_tmb_320.webp 320w" type="image/webp" sizes="17vw">
-                <source media="(min-width: 768px) and (max-width: 991px)" srcset="/img/akupunktur_tmb_320.jpeg 320w" type="image/jpeg" sizes="17vw">
-                <source media="(min-width: 992px) and (max-width: 1199px)" srcset="/img/akupunktur_tmb_320.avif 320w" type="image/avif" sizes="17vw">
-                <source media="(min-width: 992px) and (max-width: 1199px)" srcset="/img/akupunktur_tmb_320.webp 320w" type="image/webp" sizes="17vw">
-                <source media="(min-width: 992px) and (max-width: 1199px)" srcset="/img/akupunktur_tmb_320.jpeg 320w" type="image/jpeg" sizes="17vw">
-                <source media="(min-width: 1200px)" srcset="/img/akupunktur_tmb_320.avif 320w" type="image/avif" sizes="17vw">
-                <source media="(min-width: 1200px)" srcset="/img/akupunktur_tmb_320.webp 320w" type="image/webp" sizes="17vw">
-                <source media="(min-width: 1200px)" srcset="/img/akupunktur_tmb_320.jpeg 320w" type="image/jpeg" sizes="17vw">
-            
-                <img src="/img/akupunktur_tmb_768.jpeg" alt="Tierheilpraktiker bei der Akupunktur am Hund in Langebrück" title="Akupunktur am Hund in Langebrück" loading="lazy" sizes="17vw" class="card-img-top" style="aspect-ratio: 1/1; object-fit: cover;">
-              </picture>
-              <div class="card-body">
-                <h3 class="card-title">Traditionell Chinesische Veterinärmedizin</h3>
-                <p class="card-text">
-                  Nutzen Sie die heilende Kraft der <strong>Akupunktur</strong> und <strong>Laserakupunktur</strong>, um Energieblockaden bei Ihrem <strong>Hund</strong> oder <strong>Pferd</strong> zu lösen und den Energiefluss im Körper zu harmonisieren. Diese Methoden unterstützen die natürliche Selbstheilungskraft Ihres Tieres und fördern sein Wohlbefinden.
-                </p>
-              </div>
-          </div>
-          </div>
-        </div>
-      <div class="text-center mt-3">
-        <a href="/behandlung/behandlungsmethoden/" class="btn btn-primary" title="Behandlungsmethoden">Übersicht all meiner Behandlungsmethoden</a>
+  </section>
+
+  <section class="praxis-intro praxis-tcvm">
+    <picture>
+      <source srcset="/img/akupunktur_tmb_320.avif 320w, /img/akupunktur_tmb_640.avif 640w" sizes="(max-width: 800px) 90vw, 380px" type="image/avif">
+      <source srcset="/img/akupunktur_tmb_320.webp 320w, /img/akupunktur_tmb_640.webp 640w" sizes="(max-width: 800px) 90vw, 380px" type="image/webp">
+      <img src="/img/akupunktur_tmb_640.jpeg" width="640" height="640" loading="lazy" decoding="async" alt="Akupunktur an der Vorderpfote eines Hundes">
+    </picture>
+    <div>
+      <p class="praxis-kicker">TCVM im Alltag</p>
+      <h2>Was passt zu Ihrem Tier?</h2>
+      <p>Schläft Ihr Hund seit Kurzem unruhig? Frisst Ihr Pferd langsamer als sonst? Solche Veränderungen sind für mich wichtig. Wir besprechen, welche Schritte für Ihr Tier sinnvoll sind und wie Sie diese im Alltag umsetzen können.</p>
+      <p>Je nach Befund können Akupunktur oder eine Anpassung der Fütterung sinnvoll sein. Bei Bedarf arbeite ich mit einem Partnerlabor zusammen. Bioresonanz setze ich nur nach einem Vor-Ort-Termin als Teil des individuellen Behandlungskonzepts ein.</p>
+      <div class="praxis-actions">
+        <a class="praxis-link" href="{{ get_url(path='elemente/', trailing_slash=true) }}">Die fünf Elemente der TCVM</a>
+        <a class="praxis-link" href="{{ get_url(path='pages/blog/', trailing_slash=true) }}">Zum Praxisblog</a>
       </div>
-      </section>
-      <section class="mt-5 p-4 bg-light">
-        <div class="row">
-          <div class="col-12 text-center">
-            <h2>Neugierig geworden?</h2>
-            <p>
-              Lassen Sie uns gemeinsam das Wohlbefinden von Ihnen und Ihren Tieren im Einklang mit der Natur fördern. Beginnen Sie den Weg zur Gesundheit und Harmonie, indem Sie mit mir in Kontakt treten.
-            </p>
-            <div class="d-flex justify-content-center align-items-center flex-column flex-sm-row">
-              <a href="/behandlung/vorgehen/" class="btn btn-primary mb-2 mb-sm-0 mr-sm-2" title="Meine Vorgehensweise">Meine Vorgehensweise</a>
-              <a href="contact/" class="btn btn-success" title="Kontakt aufnehmen">Jetzt Termin vereinbaren</a>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
-  </div>
-  <div class="row">
-      <div class="col-md-12 mx-auto">
-      <section class="mt-5 p-4 rounded" >
-        <div class="row">
-          <div class="col-12 text-center">
-            <h2>Mein Tierheilpraktiker Blog für Naturheilkunde, Hund und Pferd</h2>
-            <p>In meinem Blog teile ich spannende Artikel und Neuigkeiten rund um die <em>Tierheilkunde</em>, innovative <em>Therapieverfahren</em>, sowie meine Erfahrungen als <em>Tierheilpraktiker</em>. Sie erhalten außerdem praktische Tipps für ein gesundes Zusammenleben mit Ihren Hunden und Pferden. Klicken Sie unten, um alle Beiträge zu entdecken und gemeinsam mit mir in die faszinierende Welt der Tierheilkunde einzutauchen.</p>
-          </div>
-        </div>
-        <div class="row mt-4 justify-content-center">
-          <div class="col-md-8">
-            <div class="card">
-              <picture>
-                 <img src="/img/home-blog.jpg" alt="Tierheilpraktiker Blog für Naturheilkunde, Hund und Pferd" title="Tierheilpraktiker Blog für Naturheilkunde, Hund und Pferd" loading="lazy"  class="card-img-top" style="aspect-ratio: 16/9; object-fit: cover;">
-              </picture>
-            </div>
-          </div>
-        </div>
-      
-        <div class="text-center mt-4">
-          <a href="pages/blog/" class="btn btn-info" title="Tierheilpraktiker Blog">Alle Blogbeiträge anzeigen</a>
-        </div>
-      </section>
-    </div>
-  </div>
+  </section>
 </div>
 {% endblock content %}
-
-{% block extrascripts %}
-  <!-- Custom Script to open modal on page load -->  
-
-{% endblock extrascripts %}

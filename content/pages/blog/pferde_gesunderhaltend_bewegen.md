@@ -1,5 +1,6 @@
 +++
 title = "Pferde gesunderhaltend Bewegen"
+description = "Wie arbeiten Muskeln, Sehnen und Faszien beim Pferd zusammen? Einblicke in die Bewegung an der Longe und meine Erfahrungen mit Equikinetic."
 date = 2023-04-01
 [taxonomies]
 categories = ["Pferde", "Therapieformen"]
@@ -96,7 +97,7 @@ Equikinetic ist nicht nur ein hervorragendes Muskeltraining, sondern dient auch 
 
 Im vergangenen Dezember gab ich einen sehr schönen Workshop zum Thema Muskeln, Sehnen und Faszien. Dabei haben wir gemeinsam einige Grundlagen des geführten Longierens geübt. Vielen Dank nochmals für die Gelegenheit!
 
-Wenn Sie an der Durchführung der Equikinetic interessiert sind oder beim Lesen weitere Fragen aufgetaucht sind, können Sie mir gerne schreiben. Zur Vertiefung empfehle ich folgendes Buch: <a href="https://amzn.to/3VtUtTP " title="Equikinetic®: Pferde effektiv longieren">Equikinetic®: Pferde effektiv longieren* von Michael Geitner und Alexandra Schmid*</a>.
+Zur Vertiefung empfehle ich das Buch <a rel="sponsored nofollow noopener noreferrer" href="https://amzn.to/3VtUtTP" title="Equikinetic®: Pferde effektiv longieren">Equikinetic®: Pferde effektiv longieren* von Michael Geitner und Alexandra Schmid*</a>.
 
 
 *Affiliate-Link: Wenn Sie diesen Artikel über den Link kaufen, unterstützen Sie mich ohne zusätzliche Kosten für Sie.

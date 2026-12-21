@@ -1,5 +1,6 @@
 +++
 title = "Teebaumöl: Natur-Allrounder für Pferd & Hund"
+description = "Welche Inhaltsstoffe enthält Teebaumöl? Der Beitrag beschreibt das ätherische Öl und die Auswahl von Düften bei Hunden und Pferden."
 date = 2023-02-10
 [taxonomies]
 categories = ["Hunde", "Pferde", "Therapieformen", "Tiergesundheit"]

@@ -1,7 +1,8 @@
 {% extends "template.html" %}
-{% block title %}404 - {{ config.title }}{% endblock title %}
+{% block title %}Seite nicht gefunden | {{ config.title }}{% endblock title %}
 {% block description %}
-    <meta name="description" content="404 von Tierheilpraktiker JessICan: Akupunktur, Homöopathie, Phytotherapie, Manuelle Therapie, Aromatherapie & Ernährungsberatung für Hund & Pferd">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Die gesuchte Seite der Tierheilpraxis JessICan ist unter dieser Adresse nicht verfügbar.">
 {% endblock description %}
 {% block canonical %}
 {% endblock canonical %}
@@ -28,12 +29,7 @@
 <div class="container">
   <div class="row">
     <div class="col-lg-10 col-md-10 mx-auto">
-      <body>
-        <h1>404 - Seite nicht gefunden</h1>
-        <p>Huch! Diese Seite ist schneller verschwunden als ein Leckerli 🍖 vor einem hungrigen Hund! 🐶</p>
-        <p>Während wir die verschwundene Seite suchen, besuchen Sie doch unsere Homepage oder informieren Sie sich über unsere Behandlungsmethoden für Ihre tierischen Lieblinge.</p>
-        <p><a href="/" title="Zurück zur Startseite">Zurück zur Startseite</a></p>
-    </body>
+      <p>Vielleicht hat sich die Adresse geändert. Auf der <a href="{{ get_url(path='/', trailing_slash=true) }}">Startseite</a> finden Sie meine mobile Tierheilpraxis. Oder lesen Sie direkt, <a href="{{ get_url(path='behandlung/vorgehen/', trailing_slash=true) }}">wie ein Vor-Ort-Termin abläuft</a>.</p>
     </div>
   </div>
 </div>

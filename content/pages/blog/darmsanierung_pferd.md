@@ -1,5 +1,6 @@
 +++
 title = "Gesunder Darm, glückliches Pferd: Ihr Weg zur optimalen Darmsanierung"
+description = "Raufutter, Bewegung und die Darmflora des Pferdes hängen eng zusammen. Was stört die Verdauung und was bedeutet Darmsanierung beim Pferd?"
 date = 2023-08-01
 
 draft = false

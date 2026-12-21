@@ -1,5 +1,6 @@
 +++
 title = "Echinacea - Das Superkraut für ein starkes Immunsystem"
+description = "Welche Inhaltsstoffe stecken im Sonnenhut? Hier geht es um Echinacea, das Immunsystem, mögliche Nebenwirkungen und Vorsichtsmaßnahmen."
 date = 2023-02-03
 [taxonomies]
 categories = ["Naturheilkunde", "Pflanzenheilkunde"]

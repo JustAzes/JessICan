@@ -1,117 +1,72 @@
 {% extends "template.html" %}
-{% block title %}Kontakt - {{ config.title }}{% endblock title %}
+{% block title %}Kontakt in Lichtenberg bei Pulsnitz | {{ config.title }}{% endblock title %}
 {% block description %}
-    <meta name="description" content="Kontaktseite von Tierheilpraktiker JessICan: Akupunktur, Homöopathie, Phytotherapie, Manuelle Therapie, Aromatherapie & Ernährungsberatung">
-    <link rel="preload" href="{{ get_url(path='/img/contact.webp') }}" as="image" type="image/webp" fetchpriority="high">
+    <meta name="description" content="{{ page.description }}">
 {% endblock description %}
 {% block header %}
-<!-- Page Header -->
-<header class="masthead" style="background-image: url('{{ get_url(path="/img/contact.jpeg") }}'); background-image: image-set(url('{{ get_url(path="/img/contact.webp") }}') type('image/webp'), url('{{ get_url(path="/img/contact.jpeg") }}') type('image/jpeg'))">
-  <div class="overlay"></div>
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-10 col-md-10 mx-auto">
-        <div class="page-heading">
-          <h1>Kontakt</h1>
-          <span class="subheading">So erreichen Sie mich.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
+{{<praxis.header bild="contact" endung="jpeg" titel="Kontakt" untertitel="So erreichen Sie mich" />}}
 {% endblock header %}
 
 {% block content %}
-<!-- Main Content -->
-<div class="container">
-  <div class="row">
-    <div class="col-lg-10 col-md-10 mx-auto">
-      <p>Ich freue mich, von Ihnen zu hören! Nutzen Sie eine der folgenden Kontaktmöglichkeiten, um mich zu erreichen:</p>
-      <h2>Telefon / Mobil</h2>
-      <p><a href="tel:+4915143353735" title="Mobil"><strong>Mobil:</strong> +49 (0) 151 433 53735</a></p>
-      <h2 id="kontaktformular">Kontaktformular</h2>
-      <p>Verwenden Sie das Kontaktformular auf dieser Seite, um mir eine Nachricht zu senden.</p>
-      <form name="contact"  action="https://formspree.io/f/mnqylged" method="POST" enctype="multipart/form-data" {%if config.extra.netlify_forms %}data-netlify="true" {%endif%}>
-        <div class="control-group">
-          <div class="form-group floating-label-form-group controls">
-            <label for="name">Name</label>
-            <input type="text" class="form-control" placeholder="Name" id="name" name="name" autocomplete="name" required
-              data-validation-required-message="Bitte tragen Sie Ihren Namen ein.">
-            <p class="help-block text-danger"></p>
-          </div>
-        </div>
-        <div class="control-group">
-          <div class="form-group floating-label-form-group controls">
-            <label for="email">Email Address</label>
-            <input type="email" class="form-control" placeholder="E-Mail Adresse" id="email" name="email" autocomplete="email" required
-              data-validation-required-message="Bitte tragen Sie Ihre E-Mail-Adresse ein.">
-            <p class="help-block text-danger"></p>
-          </div>
-        </div>
-        <div class="form-group floating-label-form-group controls">
-          <label for="telefonnummer">Telefonnummer</label>
-          <input type="text" class="form-control" placeholder="Telefonnummer" id="telefonnummer" name="telefonnummer" autocomplete="tel" inputmode="tel" pattern="^(?:\+49|0(?!0))\d{8,}$" title="Bitte geben Sie eine gültige deutsche Telefonnummer ein (mit Vorwahl), beginnend mit 0 oder +49">
-          <p class="help-block text-danger"></p>
-        </div>
-        <div class="form-group floating-label-form-group controls">
-          <label for="betreff">Betreff</label>
-          <input type="text" class="form-control" placeholder="Betreff" id="betreff" name="betreff">
-          <p class="help-block text-danger"></p>
-        </div>
-        <div class="control-group">
-          <div class="form-group floating-label-form-group controls">
-            <label for="message">Message</label>
-            <textarea rows="5" class="form-control" placeholder="Nachricht" id="message" name="message" required
-              data-validation-required-message="Bitte tragen Sie Ihre Nachricht ein."></textarea>
-            <p class="help-block text-danger"></p>
-          </div>
-        </div>
-        <!-- Dateiupload hinzufügen 
-        <div class="control-group">
-          <div class="form-group floating-label-form-group controls">
-            <label for="datei">Dateiupload</label>
-            <input type="file" class="form-control" id="datei" name="datei">
-            <p class="help-block text-danger"></p>
-          </div>
-        </div>
-         Ende Dateiupload -->
-        <div class="contact-privacy">
-          <!-- Bewusst ohne name: Die Kenntnisnahme wird nur lokal geprüft und nicht mitgesendet. -->
-          <input type="checkbox" id="privacy-notice-read" required>
-          <label for="privacy-notice-read">
-            Ich habe die
-            <a href="{{ get_url(path='impressum/', trailing_slash=true) }}#kontaktformular-datenschutz">Datenschutzerklärung</a>
-            gelesen. Meine Angaben werden beim Absenden über Formspree übermittelt (Pflichtfeld).
-          </label>
-        </div>
-        <div id="success"></div>
-        <div class="form-group">
-          <button type="submit" class="btn btn-primary" id="sendMessageButton">Absenden</button>
-        </div>
-      </form>
+{# Auch bei direkten Formularlinks bleibt der Hinweis vor den Kontaktwegen sichtbar. #}
+<div class="container" id="kontaktformular">
+  {% include "partials/aufnahme.html" %}
+  <div class="contact-layout">
+    <section>
+      <h2>Telefon und E-Mail</h2>
+      <p class="contact-links">
+        <a href="tel:+4915143353735">0151 433 53735</a>
+        <a href="mailto:tierheilpraxis-jessican@gmx.de">tierheilpraxis-jessican@gmx.de</a>
+      </p>
+      <p>Wenn Sie mich während einer Behandlung nicht erreichen, hinterlassen Sie mir gern Ihren Namen und Ihre Nummer auf der Mailbox. Ich rufe Sie zurück.</p>
+      <h2>Mein Einsatzgebiet</h2>
+      {% include "partials/einsatzgebiet.html" %}
+    </section>
 
-      <p>Bitte beachten Sie, dass ich während meiner Arbeit mit den Tieren nicht immer sofort erreichbar bin. Hinterlassen Sie mir in diesem Fall bitte eine Nachricht auf der Mailbox oder nutzen Sie das Kontaktformular, und ich rufe Sie so bald wie möglich zurück.</p>
-      <p>Ich freue mich darauf, Ihnen und Ihren vierbeinigen Freunden zu helfen und wünsche Ihnen bis dahin alles Gute!</p>
-      <p>Bis bald, Ihre Jessi</p>
-    </div>
+    <section>
+      <h2 id="contact-heading">Kontaktformular</h2>
+      <p id="contact-fallback">Das Formular benötigt JavaScript. Sie erreichen mich auch direkt per Telefon oder E-Mail.</p>
+      {# Erst das lokale Skript aktiviert das Formular und verhindert eine Weiterleitung. #}
+      <form name="contact" action="{{ config.extra.formspree_url }}" method="post" hidden>
+        <p>Bitte schicken Sie mir nur die Angaben, die ich für Ihre Anfrage brauche. Vertrauliches besprechen wir am besten telefonisch.</p>
+        <fieldset aria-labelledby="contact-heading">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" class="form-control" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">E-Mail-Adresse</label>
+            <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="telefonnummer">Telefonnummer (optional)</label>
+            <input type="tel" class="form-control" id="telefonnummer" name="telefonnummer" autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label for="betreff">Betreff (optional)</label>
+            <input type="text" class="form-control" id="betreff" name="betreff">
+          </div>
+          <div class="form-group">
+            <label for="message">Nachricht</label>
+            <textarea rows="5" class="form-control" id="message" name="message" required></textarea>
+          </div>
+          <div class="contact-privacy">
+            {# Die Kenntnisnahme wird nur lokal geprüft und nicht mitgesendet. #}
+            <input type="checkbox" id="privacy-notice-read" required autocomplete="off">
+            <label for="privacy-notice-read">
+              Ich habe die <a href="{{ get_url(path='impressum/', trailing_slash=true) }}#kontaktformular-datenschutz">Datenschutzerklärung</a>
+              gelesen. Beim Absenden leitet Formspree meine Angaben an das Gmail-Postfach der Praxis weiter (Pflichtfeld).
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" id="sendMessageButton" disabled>Nachricht senden</button>
+        </fieldset>
+        <p id="contact-status" role="status"></p>
+      </form>
+    </section>
   </div>
 </div>
 {% endblock content %}
 
 {% block extrascripts %}
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    function getQueryParam(param) {
-      var params = new URLSearchParams(window.location.search);
-      return params.get(param);
-    }
-  
-    var betreff = getQueryParam('betreff');
-    var nachricht = getQueryParam('nachricht');
-  
-    if (betreff) document.getElementById('betreff').value = betreff;
-    if (nachricht) document.getElementById('message').value = nachricht;
-  });
-  </script>
-  
+<script src="{{ get_url(path='js/contact.js') }}" defer></script>
 {% endblock extrascripts %}

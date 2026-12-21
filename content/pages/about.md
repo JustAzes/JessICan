@@ -1,10 +1,11 @@
 +++
-title = "Über mich"
+title = "Jessica Gebler, Tierheilpraktikerin in Lichtenberg"
+description = "Wie mein Pony Gino mich zur Tierheilkunde brachte und warum ich Hunde und Pferde heute vor Ort mit Schwerpunkt TCVM begleite."
 path = "about"
 template = "about.html"
 +++
 
-Mein Name ist Jessica und ich habe es mir zur Aufgabe gemacht, Mensch und Tier auf ihrer gemeinsamen Reise zu besserer Gesundheit zu unterstützen.
+Ich bin Jessica Gebler, Tierheilpraktikerin aus Lichtenberg bei Pulsnitz. Bei einem [Besuch zu Hause oder im Stall](@/pages/vorgehen.md) sehe ich, wie sich Ihr Tier in seiner vertrauten Umgebung bewegt und verhält. Aus diesen Beobachtungen und dem, was Sie mir über Ihren Alltag erzählen, entwickle ich ein individuelles Behandlungskonzept.
 
 <div class="container marketing">
   <hr class="featurette-divider">
@@ -16,27 +17,25 @@ Mein Name ist Jessica und ich habe es mir zur Aufgabe gemacht, Mensch und Tier a
     </div>
     <div class="col-md-5">
         <picture>
-          <source media="(max-width: 319px)" srcset="../img/ich_und_gino_320.avif 304w" type="image/avif" sizes="95vw">
-          <source media="(max-width: 319px)" srcset="../img/ich_und_gino_320.webp 304w" type="image/webp" sizes="95vw">
-          <source media="(max-width: 319px)" srcset="../img/ich_und_gino_320.jpeg 304w" type="image/jpeg" sizes="95vw">
-          <source media="(min-width: 320px) and (max-width: 639px)" srcset="../img/ich_und_gino_640.avif 608w" type="image/avif" sizes="95vw">
-          <source media="(min-width: 320px) and (max-width: 639px)" srcset="../img/ich_und_gino_640.webp 608w" type="image/webp" sizes="95vw">
-          <source media="(min-width: 320px) and (max-width: 639px)" srcset="../img/ich_und_gino_640.jpeg 608w" type="image/jpeg" sizes="95vw">
-          <source media="(min-width: 640px) and (max-width: 767px)" srcset="../img/ich_und_gino_768.avif 729w" type="image/avif" sizes="95vw">
-          <source media="(min-width: 640px) and (max-width: 767px)" srcset="../img/ich_und_gino_768.webp 729w" type="image/webp" sizes="95vw">
-          <source media="(min-width: 640px) and (max-width: 767px)" srcset="../img/ich_und_gino_768.jpeg 729w" type="image/jpeg" sizes="95vw">
-          <source media="(min-width: 768px)" srcset="../img/ich_und_gino_1024.avif 972w" type="image/avif" sizes="95vw">
-          <source media="(min-width: 768px)" srcset="../img/ich_und_gino_1024.webp 972w" type="image/webp" sizes="95vw">
-          <source media="(min-width: 768px)" srcset="../img/ich_und_gino_1024.jpeg 972w" type="image/jpeg" sizes="95vw">
-          <img src="../img/ich_und_gino_1024.jpeg" alt="Tierheilpraktiker JessICan und ihr Pferd Gino" title="Tierheilpraktiker JessICan und ihr Pferd Gino" loading="lazy" sizes="30vw"  class="featurette-image img-fluid mx-auto rounded-img" style="aspect-ratio: 1/1; object-fit: cover;">
+          <source media="(max-width: 319px)" srcset="/img/ich_und_gino_320.avif 304w" type="image/avif" sizes="95vw">
+          <source media="(max-width: 319px)" srcset="/img/ich_und_gino_320.webp 304w" type="image/webp" sizes="95vw">
+          <source media="(max-width: 319px)" srcset="/img/ich_und_gino_320.jpeg 304w" type="image/jpeg" sizes="95vw">
+          <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/ich_und_gino_640.avif 608w" type="image/avif" sizes="95vw">
+          <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/ich_und_gino_640.webp 608w" type="image/webp" sizes="95vw">
+          <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/ich_und_gino_640.jpeg 608w" type="image/jpeg" sizes="95vw">
+          <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/ich_und_gino_768.avif 729w" type="image/avif" sizes="95vw">
+          <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/ich_und_gino_768.webp 729w" type="image/webp" sizes="95vw">
+          <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/ich_und_gino_768.jpeg 729w" type="image/jpeg" sizes="95vw">
+          <source media="(min-width: 768px)" srcset="/img/ich_und_gino_1024.avif 972w" type="image/avif" sizes="95vw">
+          <source media="(min-width: 768px)" srcset="/img/ich_und_gino_1024.webp 972w" type="image/webp" sizes="95vw">
+          <source media="(min-width: 768px)" srcset="/img/ich_und_gino_1024.jpeg 972w" type="image/jpeg" sizes="95vw">
+          <img src="/img/ich_und_gino_1024.jpeg" alt="Jessica Gebler und ihr Pferd Gino" title="Jessica Gebler und ihr Pferd Gino" loading="lazy" sizes="30vw"  class="featurette-image img-fluid mx-auto rounded-img" style="aspect-ratio: 1/1; object-fit: cover;">
         </picture>
     </div>
   </div>
   <hr class="featurette-divider">
 </div>
 
-
-Tiere waren stets ein integraler Bestandteil meines Lebens. Angefangen von Hunden und Katzen bis hin zu Wüstenrennmäusen - sie alle begleiteten mich während meiner Kindheit und Jugend. Mit sechs Jahren begann meine Leidenschaft für das Reiten und seit 2012 ist mein treues Lewitzer Pony Gino mein Seelenbalsam und mein treuer Gefährte.
 
 Meine Ausbildung als staatlich anerkannte Sozialarbeiterin, in der ich meinen Bachelorabschluss erlangte, hat mein Verständnis dafür geschärft, dass eine Familie - oder jeder soziale Verband - wie ein Ökosystem funktioniert. Jedes Mitglied spielt eine bestimmte Rolle und hat spezifische Aufgaben. Wenn dieses Gleichgewicht durch Veränderungen gestört wird und es sich nicht selbst regulieren kann, wirkt sich das auf alle Mitglieder aus.
 
@@ -56,26 +55,26 @@ Ich habe verschiedene Allergien und litt unter allergischem Asthma, was eine kli
     </div>
     <div class="col-md-5">
         <picture>
-          <source media="(max-width: 319px)" srcset="../img/tali_320.avif 304w" type="image/avif" sizes="95vw">
-          <source media="(max-width: 319px)" srcset="../img/tali_320.webp 304w" type="image/webp" sizes="95vw">
-          <source media="(max-width: 319px)" srcset="../img/tali_320.jpeg 304w" type="image/jpeg" sizes="95vw">
-          <source media="(min-width: 320px) and (max-width: 639px)" srcset="../img/tali_640.avif 608w" type="image/avif" sizes="95vw">
-          <source media="(min-width: 320px) and (max-width: 639px)" srcset="../img/tali_640.webp 608w" type="image/webp" sizes="95vw">
-          <source media="(min-width: 320px) and (max-width: 639px)" srcset="../img/tali_640.jpeg 608w" type="image/jpeg" sizes="95vw">
-          <source media="(min-width: 640px) and (max-width: 767px)" srcset="../img/tali_768.avif 729w" type="image/avif" sizes="95vw">
-          <source media="(min-width: 640px) and (max-width: 767px)" srcset="../img/tali_768.webp 729w" type="image/webp" sizes="95vw">
-          <source media="(min-width: 640px) and (max-width: 767px)" srcset="../img/tali_768.jpeg 729w" type="image/jpeg" sizes="95vw">
-          <source media="(min-width: 768px)" srcset="../img/tali_1024.avif 972w" type="image/avif" sizes="95vw">
-          <source media="(min-width: 768px)" srcset="../img/tali_1024.webp 972w" type="image/webp" sizes="95vw">
-          <source media="(min-width: 768px)" srcset="../img/tali_1024.jpeg 972w" type="image/jpeg" sizes="95vw">
-          <img src="../img/tali_1024.jpeg" alt="Tierheilpraktiker JessICan und ihr Hund Tali" title="Tierheilpraktiker JessICan und ihr Hund Tali" loading="lazy" sizes="30vw"  class="featurette-image img-fluid mx-auto rounded-img" style="aspect-ratio: 1/1; object-fit: cover;">
+          <source media="(max-width: 319px)" srcset="/img/tali_320.avif 304w" type="image/avif" sizes="95vw">
+          <source media="(max-width: 319px)" srcset="/img/tali_320.webp 304w" type="image/webp" sizes="95vw">
+          <source media="(max-width: 319px)" srcset="/img/tali_320.jpeg 304w" type="image/jpeg" sizes="95vw">
+          <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/tali_640.avif 608w" type="image/avif" sizes="95vw">
+          <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/tali_640.webp 608w" type="image/webp" sizes="95vw">
+          <source media="(min-width: 320px) and (max-width: 639px)" srcset="/img/tali_640.jpeg 608w" type="image/jpeg" sizes="95vw">
+          <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/tali_768.avif 729w" type="image/avif" sizes="95vw">
+          <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/tali_768.webp 729w" type="image/webp" sizes="95vw">
+          <source media="(min-width: 640px) and (max-width: 767px)" srcset="/img/tali_768.jpeg 729w" type="image/jpeg" sizes="95vw">
+          <source media="(min-width: 768px)" srcset="/img/tali_1024.avif 972w" type="image/avif" sizes="95vw">
+          <source media="(min-width: 768px)" srcset="/img/tali_1024.webp 972w" type="image/webp" sizes="95vw">
+          <source media="(min-width: 768px)" srcset="/img/tali_1024.jpeg 972w" type="image/jpeg" sizes="95vw">
+          <img src="/img/tali_1024.jpeg" alt="Jessica Gebler und ihr Hund Tali" title="Jessica Gebler und ihr Hund Tali" loading="lazy" sizes="30vw"  class="featurette-image img-fluid mx-auto rounded-img" style="aspect-ratio: 1/1; object-fit: cover;">
         </picture>
     </div>
   </div>
   <hr class="featurette-divider">
 </div>
 
-Meine Vision ist es, andere Menschen darin zu unterstützen, ein harmonisches Zusammenleben mit ihren Tieren im Einklang mit der Natur zu ermöglichen. Daher vertiefe ich ständig mein Verständnis für das "Ökosystem Mensch und Tier", ergänzt durch Kenntnisse aus verschiedenen Fachbereichen, wie den Sozialwissenschaften und der Komplementärmedizin. Diese umfasst **Naturheilkunde**, **Phytotherapie** (Pflanzenheilkunde), **Aromatherapie**, **TCM** (Traditionell Chinesische Medizin) und viele andere Verfahren.
+Der Schwerpunkt meiner Arbeit ist die **Traditionelle Chinesische Veterinärmedizin (TCVM)**. Mich interessiert besonders, wie sich Fütterung, Bewegung und die Beziehung zwischen Mensch und Tier auf den Alltag auswirken.
 
 Ich festige dieses Wissen durch formale Qualifikationen: Neben meinem Bachelor in Sozialarbeit habe ich Zertifikate in Kindheitspsychologie, Tierheilkunde, Akupunktur, Tierkommunikation, Blutabnahme- und Injektionstechnik und Aromatherapie erworben.
 
@@ -83,5 +82,4 @@ Ich festige dieses Wissen durch formale Qualifikationen: Neben meinem Bachelor i
 
 Sie können meine Fortschritte und Erfolge gerne in meinem [Blog](../pages/blog/) verfolgen!
 
-Ich freue mich auf unsere gemeinsame Reise,
-Eure Jessica 
+Ihre Jessica

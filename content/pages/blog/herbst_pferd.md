@@ -1,5 +1,6 @@
 +++
 title = "Herbstzauber & Pferdeglück: Wie wir unsere Lieblinge liebevoll durch die goldene Jahreszeit begleiten"
+description = "Worauf ich im Herbst bei Pferden achte, vom Fellwechsel über die letzte Zeit auf der Weide bis zur Heufütterung und Sicherheit im Auslauf."
 date = 2023-09-11
 [taxonomies]
 categories = ["Pferde", "Therapieformen"]
